@@ -301,9 +301,70 @@
     .gap-card {
       padding: 1.1rem 1.2rem; border-radius: 12px;
       background: var(--card-bg); border: 1px dashed var(--border-hover);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
     }
     .gap-card strong { display: block; font-size: 0.9rem; color: var(--text); margin-bottom: 0.3rem; }
     .gap-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.55; }
+    .clue-btn {
+      align-self: flex-start; background: var(--terracotta-tint); color: var(--terracotta);
+      border: 1px solid var(--terracotta-border); border-radius: 999px;
+      padding: 0.35rem 0.8rem; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .clue-btn:hover { background: var(--terracotta); color: #ffffff; }
+
+    /* Lifespan Horizon (Found-inspired stacked ancestor timelines) */
+    .horizon-card { padding: 1.35rem 1.4rem; overflow-x: auto; }
+    .horizon-inner { min-width: 640px; }
+    .hz-axis {
+      display: grid; grid-template-columns: 185px 1fr; align-items: end;
+      padding-bottom: 0.5rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .hz-ticks { position: relative; height: 22px; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+    .hz-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .hz-rows { position: relative; display: flex; flex-direction: column; gap: 0.48rem; }
+    .hz-row {
+      display: grid; grid-template-columns: 185px 1fr; align-items: center; gap: 0;
+      padding: 0.28rem 0.35rem; border-radius: 8px; border: none; background: transparent;
+      text-align: left; cursor: pointer; transition: background 0.15s; width: 100%;
+    }
+    .hz-row:hover { background: var(--card-hover); }
+    .hz-name { padding-right: 0.75rem; min-width: 0; }
+    .hz-name b { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hz-name small { display: block; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
+    .hz-track { position: relative; height: 22px; background: color-mix(in srgb, var(--border) 35%, transparent); border-radius: 6px; }
+    .hz-era-line { position: absolute; top: 0; bottom: 0; width: 1px; border-left: 1px dashed color-mix(in srgb, var(--border-hover) 70%, transparent); pointer-events: none; }
+    .hz-bar { position: absolute; top: 4px; height: 14px; border-radius: 999px; }
+    .hz-bar.exact { background: var(--terracotta); box-shadow: 0 0 0 1px var(--terracotta-border); }
+    .hz-bar.bounded { background: linear-gradient(90deg, color-mix(in srgb, var(--terracotta) 22%, transparent), var(--terracotta) 22%, var(--terracotta) 78%, color-mix(in srgb, var(--terracotta) 22%, transparent)); }
+    .hz-bar.known-end { background: linear-gradient(90deg, color-mix(in srgb, var(--terracotta) 20%, transparent), var(--terracotta) 28%, var(--terracotta) 100%); }
+    .hz-bar.mystery { background: transparent; border: 1.5px dashed var(--text-muted); }
+    .hz-events {
+      display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; margin-top: 0.9rem; padding-top: 0.75rem;
+      border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+    }
+    .hz-events strong { color: var(--terracotta); }
+
+    /* Clue Intake Dialog */
+    dialog#clue-dlg { max-width: min(540px, 94vw); width: 100%; }
+    .clue-form { display: flex; flex-direction: column; gap: 0.85rem; }
+    .clue-form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+    .clue-form input, .clue-form select, .clue-form textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.55rem 0.75rem; font: inherit; font-size: 0.86rem;
+    }
+    .clue-form input:focus, .clue-form select:focus, .clue-form textarea:focus {
+      outline: none; border-color: var(--terracotta);
+    }
+    .clue-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .clue-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.7rem;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 0.74rem; color: var(--text-muted); cursor: pointer;
+    }
+    .clue-chip input { margin: 0; accent-color: var(--terracotta); }
+    .clue-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.35rem; }
+    .clue-status { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ok); min-height: 1.1rem; }
 
     /* Sources */
     .sources-box { padding: 1.5rem 1.65rem; }
@@ -461,12 +522,13 @@
       <div class="nav-links">
         <a href="#ink">I. Register</a>
         <a href="#line">Generations</a>
+        <a href="#horizon">Horizon</a>
         <a href="#brothers">II. 26 Fields</a>
         <a href="#indore">III. Indore</a>
         <a href="#journey">IV. Map</a>
         <a href="#nani">V. Other River</a>
         <a href="#tree">VI. Tree</a>
-        <a href="#gaps">VII. Sources</a>
+        <a href="#gaps">VII. Clues</a>
       </div>
       <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
@@ -559,6 +621,32 @@
           <button class="pill-btn" onclick="stepGen(-1)">&larr; Earlier</button>
           <input id="grange" type="range" min="0" max="5" value="1" oninput="setGen(+this.value)" aria-label="Generation">
           <button class="pill-btn" onclick="stepGen(1)">Later &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Lifespan Horizon -->
+      <div id="horizon" class="card horizon-card" style="margin-top:1.75rem">
+        <div class="fan-head" style="margin-bottom:0.85rem">
+          <div>
+            <div class="kicker">Lifespan Horizon &middot; 1840–2026</div>
+            <h3 style="margin:0.2rem 0 0.15rem">Historical generations across time</h3>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin:0">Solid bars mark exact primary dates; faded edges mark bounded estimates; dashed outlines mark open mysteries. Tap any ancestor for citations.</p>
+          </div>
+        </div>
+        <div class="horizon-inner">
+          <div class="hz-axis">
+            <span class="mono" style="font-size:10px;color:var(--text-muted)">ANCESTOR</span>
+            <div id="hz-ticks" class="hz-ticks"></div>
+          </div>
+          <div id="hz-rows" class="hz-rows"></div>
+          <div class="hz-events">
+            <span><strong>1890</strong> Anand–Petlad Railway</span>
+            <span><strong>1907</strong> Baroda Compulsory Ed. &amp; Alembic</span>
+            <span><strong>1947</strong> Partition Entry 802 &amp; Independence</span>
+            <span><strong>1962</strong> 26-Field Partition</span>
+            <span><strong>1967</strong> Alpa Labs Founded</span>
+            <span><strong>2007</strong> Alpa IPO</span>
+          </div>
         </div>
       </div>
     </section>
@@ -686,6 +774,7 @@
           <h3>More of this river to come</h3>
           <p>We have verified Kamlaben P. Patel's name in the 2007 corporate record, but her parents' names and her native village (<em>piyar</em>) remain unwritten.</p>
           <p>As soon as an elder shares her father's name and village, we can open Gujarat's AnyRoR registers there and trace her line back just like Davalpura.</p>
+          <button class="clue-btn" style="margin-top:0.5rem" onclick="openClueModal('Kamla Ben Patel’s parents & natal village (piyar)')">I have a clue or photo &rarr;</button>
         </div>
       </div>
     </section>
@@ -713,15 +802,21 @@
 
     <!-- Chapter VII: Gaps & Bibliography -->
     <section id="gaps" class="block">
-      <div class="kicker">Chapter VII &middot; Next Clues</div>
-      <h2>Help us fill it in</h2>
+      <div class="fan-head" style="margin-bottom:0.5rem">
+        <div>
+          <div class="kicker">Chapter VII &middot; Open Mysteries &amp; Family Contributions</div>
+          <h2>Help us fill it in</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin:0">Every mystery below can be unlocked by a memory, an old photo, or a wedding card (<em>kankotri</em>). Tap any card to share a clue.</p>
+        </div>
+        <button class="pill-btn active" onclick="openClueModal('General family clue / photo / another branch')">+ Share any family clue</button>
+      </div>
       <div class="gaps-grid">
-        <div class="gap-card"><strong>Kamla Ben Patel's parents &amp; piyar</strong><p>Father's name, mother's name, and ancestral village of late Kamla Ben Patel.</p></div>
-        <div class="gap-card"><strong>Ranchhodbhai's wife</strong><p>Name and natal village of Ranchhodbhai Zaverbhai Patel's wife.</p></div>
-        <div class="gap-card"><strong>Ranchhodbhai's death year</strong><p>Narrowed to July 1962 – July 1980 by VF-6 Entries 1631 &amp; 2209.</p></div>
-        <div class="gap-card"><strong>Gen I — Zaverbhai's father</strong><p>Request Old Baroda State Khata Nos. 175, 215, 264 at Petlad Mamlatdar / Gujarat State Archives.</p></div>
-        <div class="gap-card"><strong>Dineshbhai reconciliation</strong><p>Confirm if Dineshbhai Chhotabhai (Entries 2261/2283) is the Alpa Labs (India) Ltd Director.</p></div>
-        <div class="gap-card"><strong>Photographs &amp; kankotris</strong><p>Portraits of Ranchhodbhai, Haribhai, Babarbhai, or old wedding invitations.</p></div>
+        <div class="gap-card"><div><strong>Kamla Ben Patel's parents &amp; piyar</strong><p>Father's name, mother's name, and ancestral village of late Kamla Ben Patel.</p></div><button class="clue-btn" onclick="openClueModal('Kamla Ben Patel’s parents & natal village (piyar)')">I have a clue &rarr;</button></div>
+        <div class="gap-card"><div><strong>Ranchhodbhai's wife</strong><p>Name and natal village of Ranchhodbhai Zaverbhai Patel's wife.</p></div><button class="clue-btn" onclick="openClueModal('Ranchhodbhai Zaverbhai’s wife & piyar')">I have a clue &rarr;</button></div>
+        <div class="gap-card"><div><strong>Ranchhodbhai's death year</strong><p>Narrowed to July 1962 – July 1980 by VF-6 Entries 1631 &amp; 2209.</p></div><button class="clue-btn" onclick="openClueModal('Ranchhodbhai Zaverbhai’s death year (1962–1980)')">I have a clue &rarr;</button></div>
+        <div class="gap-card"><div><strong>Gen I — Zaverbhai's father</strong><p>Request Old Baroda State Khata Nos. 175, 215, 264 at Petlad Mamlatdar / Gujarat State Archives.</p></div><button class="clue-btn" onclick="openClueModal('Gen I — Zaverbhai’s father / Baroda State records')">I have a clue &rarr;</button></div>
+        <div class="gap-card"><div><strong>Dineshbhai reconciliation</strong><p>Confirm if Dineshbhai Chhotabhai (Entries 2261/2283) is the Alpa Labs (India) Ltd Director.</p></div><button class="clue-btn" onclick="openClueModal('Dineshbhai Chhotabhai / Alpa Labs reconciliation')">I have a clue &rarr;</button></div>
+        <div class="gap-card"><div><strong>Photographs &amp; kankotris</strong><p>Portraits of Ranchhodbhai, Haribhai, Babarbhai, or old wedding invitations.</p></div><button class="clue-btn" onclick="openClueModal('Old family photographs or wedding cards (kankotris)')">I have a photo &rarr;</button></div>
       </div>
 
       <div class="card sources-box">
@@ -762,6 +857,52 @@
       <button class="dlg-close" onclick="this.closest('dialog').close()">Close &times;</button>
     </div>
     <div id="who"></div>
+  </dialog>
+
+  <!-- Family Clue Intake Dialog (Quarantined zero-backend share flow) -->
+  <dialog id="clue-dlg">
+    <div class="dlg-head">
+      <span>Share a Family Clue</span>
+      <button class="dlg-close" onclick="this.closest('dialog').close()">Close &times;</button>
+    </div>
+    <form class="clue-form" onsubmit="return false;">
+      <p style="font-size:0.82rem;color:var(--text-muted);margin:0">Notes stay on your device until you share or copy them to the family chat—nothing is auto-published without review.</p>
+      <label>
+        Which mystery or person?
+        <select id="clue-topic">
+          <option>Kamla Ben Patel’s parents &amp; natal village (piyar)</option>
+          <option>Ranchhodbhai Zaverbhai’s wife &amp; piyar</option>
+          <option>Ranchhodbhai Zaverbhai’s death year (1962–1980)</option>
+          <option>Gen I — Zaverbhai’s father / Baroda State records</option>
+          <option>Dineshbhai Chhotabhai / Alpa Labs reconciliation</option>
+          <option>Old family photographs or wedding cards (kankotris)</option>
+          <option>General family clue / photo / another branch</option>
+        </select>
+      </label>
+      <label>
+        Your name &amp; relation (optional)
+        <input id="clue-from" type="text" placeholder="e.g., Amita Patel (daughter) or Cousin">
+      </label>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500;margin-bottom:0.4rem">Source type</div>
+        <div class="clue-chips">
+          <label class="clue-chip"><input type="checkbox" value="Family memory" checked> Family memory</label>
+          <label class="clue-chip"><input type="checkbox" value="Old photo"> Old photo</label>
+          <label class="clue-chip"><input type="checkbox" value="Wedding card (kankotri)"> Wedding card</label>
+          <label class="clue-chip"><input type="checkbox" value="Official / land paper"> Official paper</label>
+        </div>
+      </div>
+      <label>
+        What do you remember or have?
+        <textarea id="clue-notes" rows="4" placeholder="Names, Gujarati spelling, ancestral village (piyar), approximate year, or story..."></textarea>
+      </label>
+      <div class="clue-actions">
+        <button type="button" class="pill-btn active" onclick="shareClueNative()">Share via WhatsApp / Messages</button>
+        <button type="button" class="pill-btn" onclick="copyClueNote()">Copy Note</button>
+        <button type="button" class="pill-btn" onclick="downloadClueTxt()">Save .txt</button>
+      </div>
+      <div id="clue-status" class="clue-status" aria-live="polite"></div>
+    </form>
   </dialog>
 
   <script>
@@ -1019,8 +1160,91 @@
     window.addEventListener('resize', () => { measurePedBands(); centerPedigree(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measurePedBands(); centerPedigree(); });
 
+    // Lifespan Horizon (1840 - 2026, historical/deceased ancestors only)
+    const HORIZON = [
+      { id:'g6', name:"Zaverbhai's Father", span:'est. 1840s–1860s', s:1845, e:1895, cls:'mystery' },
+      { id:'zv', name:'Zaverbhai Patel', span:'est. 1865–1880 → <1939', s:1872, e:1934, cls:'bounded' },
+      { id:'bb', name:'Babarbhai Zaverbhai', span:'adult 1939 → >1962', s:1898, e:1968, cls:'bounded' },
+      { id:'rc', name:'Ranchhodbhai Zaverbhai', span:'est. 1895–1905 → 1962–80', s:1900, e:1972, cls:'bounded' },
+      { id:'hb', name:'Haribhai Zaverbhai', span:'adult 1942 → 23 Jul 1980', s:1903, e:1980, cls:'known-end' },
+      { id:'ch', name:'Chhotabhai Patel', span:'<1944 → 30 Apr 1982', s:1926, e:1982, cls:'known-end' },
+      { id:'bh', name:'Bhailalbhai Patel', span:'<1944 → <Feb 2007', s:1931, e:2005, cls:'bounded' },
+      { id:'jt', name:'Jethabhai Patel', span:'<1944 → 27 Jul 2023', s:1929, e:2023, cls:'known-end' },
+      { id:'pr', name:'Purushottam R. Patel', span:'1 May 1934 – 31 Jan 2026', s:1934, e:2026, cls:'exact' },
+      { id:'kp', name:'Late Kamla Ben Patel', span:'est. 1930s → <Jan 2026', s:1937, e:2022, cls:'bounded' }
+    ];
+    function renderHorizon() {
+      const MIN_Y = 1840, MAX_Y = 2026, SPAN = MAX_Y - MIN_Y;
+      const pct = y => ((y - MIN_Y) / SPAN * 100).toFixed(2) + '%';
+      const ticks = [1850, 1890, 1907, 1947, 1962, 1967, 2007, 2026];
+      document.getElementById('hz-ticks').innerHTML = ticks.map(y => `<span style="left:${pct(y)}">${y}</span>`).join('');
+      const markers = [1890, 1907, 1947, 1962, 1967, 2007].map(y => `<span class="hz-era-line" style="left:${pct(y)}"></span>`).join('');
+      document.getElementById('hz-rows').innerHTML = HORIZON.map(h => {
+        const left = ((h.s - MIN_Y) / SPAN * 100).toFixed(2);
+        const width = Math.max(4, ((h.e - h.s) / SPAN * 100)).toFixed(2);
+        return `<button class="hz-row" onclick="openProfile('${h.id}')">
+          <div class="hz-name"><b>${h.name}</b><small>${h.span}</small></div>
+          <div class="hz-track">${markers}<span class="hz-bar ${h.cls}" style="left:${left}%;width:${width}%"></span></div>
+        </button>`;
+      }).join('');
+    }
+
+    // Quarantined Family Clue Intake
+    function openClueModal(topic) {
+      const sel = document.getElementById('clue-topic');
+      for (const opt of sel.options) {
+        if (opt.text.toLowerCase().includes(topic.toLowerCase().slice(0, 14))) { sel.value = opt.value; break; }
+      }
+      document.getElementById('clue-status').textContent = '';
+      document.getElementById('clue-dlg').showModal();
+    }
+    function formatClueText() {
+      const topic = document.getElementById('clue-topic').value;
+      const from = document.getElementById('clue-from').value.trim() || 'Family member';
+      const notes = document.getElementById('clue-notes').value.trim() || '(no notes entered yet)';
+      const kinds = [...document.querySelectorAll('#clue-dlg input[type="checkbox"]:checked')].map(c => c.value);
+      return [
+        'Patel Family Chronicle — Clue Submission',
+        'Topic: ' + topic,
+        'From: ' + from,
+        'Source type: ' + (kinds.length ? kinds.join(', ') : 'Family memory'),
+        'Details:',
+        notes
+      ].join('\n');
+    }
+    async function copyClueNote() {
+      const txt = formatClueText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById('clue-status').textContent = 'Copied! Paste it into the family chat or send to Pratik.';
+      } catch {
+        document.getElementById('clue-status').textContent = 'Copy blocked by browser — try Save .txt instead.';
+      }
+    }
+    async function shareClueNative() {
+      const txt = formatClueText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Patel Family Clue', text: txt });
+          document.getElementById('clue-status').textContent = 'Shared!';
+          return;
+        } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      copyClueNote();
+    }
+    function downloadClueTxt() {
+      const blob = new Blob([formatClueText() + '\n'], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'patel-family-clue.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById('clue-status').textContent = 'Saved patel-family-clue.txt to your device.';
+    }
+
     renderFan();
     setGen(1);
+    renderHorizon();
     setStop(0);
     renderPedigree();
   </script>
