@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Patel Family Chronicle · Davalpura to Indore</title>
+  <meta name="description" content="Five verified generations of the Patel family from Davalpura, Petlad Mahal (Baroda State) to Indore—told parent to children from handwritten land ledgers and public filings.">
+  <link rel="icon" href="../images/pratik_avatar.jpg">
+
+  <!-- Fonts matching pratikpa.tel + Gujarati serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+Gujarati:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #141413;
+      --card-bg: #1b1a17;
+      --card-hover: #22201c;
+      --border: #2c2a24;
+      --border-hover: #3d3a33;
+      --text: #f4f3ee;
+      --text-muted: #b0aea5;
+      --terracotta: #d97757;
+      --terracotta-tint: rgba(217, 119, 87, 0.12);
+      --terracotta-border: rgba(217, 119, 87, 0.30);
+      --ok: #4ade80;
+      --mem: #f59e0b;
+      --band-alt: rgba(255, 255, 255, 0.024);
+      --plate-bg: #0f0f0e;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-guj: 'Noto Serif Gujarati', 'Kohinoor Gujarati', Georgia, serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #faf9f5;
+      --card-bg: #ffffff;
+      --card-hover: #f5f3ed;
+      --border: #e8e6dc;
+      --border-hover: #d3d0c2;
+      --text: #141413;
+      --text-muted: #6b6964;
+      --terracotta: #c86343;
+      --terracotta-tint: rgba(200, 99, 67, 0.08);
+      --terracotta-border: rgba(200, 99, 67, 0.24);
+      --ok: #15803d;
+      --mem: #b45309;
+      --band-alt: rgba(20, 20, 19, 0.028);
+      --plate-bg: #f3f1ea;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    a { color: var(--terracotta); }
+    button { font: inherit; color: inherit; }
+
+    /* Progress bar */
+    #bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--terracotta); transform-origin: 0 50%; transform: scaleX(0); z-index: 60;
+    }
+
+    /* Sticky Editorial Nav */
+    .top-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 0 1.25rem;
+      height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-brand {
+      font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500;
+      color: var(--text); text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-brand span { color: var(--terracotta); }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.85rem;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      font-size: 0.8rem;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-bg);
+      color: var(--text-muted); cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--terracotta-border); color: var(--terracotta); }
+
+    /* Containers & Typography */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    .serif { font-family: var(--font-serif); }
+    .guj { font-family: var(--font-guj); color: var(--terracotta); font-weight: 400; }
+    .mono { font-family: var(--font-mono); }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta);
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding: 4.5rem 0 4rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.04;
+      letter-spacing: -0.02em; margin: 0.9rem 0 0.75rem;
+    }
+    .hero h1 em { color: var(--terracotta); font-style: italic; }
+    .hero-guj { font-size: 1.25rem; margin: 0 0 1.25rem; }
+    .hero-lede {
+      font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.65;
+      color: var(--text-muted); max-width: 44rem; margin: 0 0 1.75rem;
+    }
+    .hero-lede strong { color: var(--text); font-weight: 500; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 1.1rem;
+      font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .dot.rec { background: var(--ok); }
+    .dot.mem { background: var(--mem); }
+    .dot.mys { border: 1.5px dashed var(--text-muted); }
+
+    /* Sections */
+    main { padding: 3.5rem 0 5rem; }
+    section.block { padding: 3.5rem 0; border-top: 1px solid var(--border); }
+    section.block:first-child { padding-top: 0; border-top: none; }
+    h2 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem); line-height: 1.12;
+      letter-spacing: -0.015em; margin: 0.45rem 0 0.5rem;
+    }
+    h3 {
+      font-family: var(--font-serif); font-weight: 500;
+      font-size: 1.45rem; line-height: 1.25; margin: 0 0 0.65rem;
+    }
+
+    /* Two-column editorial layout */
+    .two-col {
+      display: grid; grid-template-columns: 1fr; gap: 2.25rem; align-items: start;
+    }
+    @media (min-width: 820px) {
+      .two-col { grid-template-columns: 1.18fr 0.82fr; gap: 2.75rem; }
+      .two-col.flip .col-plates { order: -1; }
+    }
+    .prose p {
+      font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.75;
+      color: var(--text-muted); margin: 0 0 1.05rem;
+    }
+    .prose p strong { color: var(--text); font-weight: 500; }
+    .prose .guj-sub { font-size: 1.2rem; margin: 0 0 1.2rem; }
+
+    /* Plates & Carousel */
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .fan-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.1rem;
+    }
+    .pill-controls { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .pill-btn {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+      padding: 0.42rem 0.9rem; border-radius: 999px; font-size: 0.78rem;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .pill-btn.active {
+      background: var(--terracotta); color: #ffffff; border-color: var(--terracotta); font-weight: 600;
+    }
+    .fan-box {
+      padding: 1.15rem; cursor: zoom-in; transition: border-color 0.2s;
+    }
+    .fan-box:hover { border-color: var(--border-hover); }
+    .fan-box img {
+      width: 100%; max-height: 360px; object-fit: contain; display: block;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--plate-bg);
+    }
+    .fan-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+      margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.74rem;
+    }
+    .fan-meta .yr { color: var(--terracotta); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fan-meta .hint { color: var(--text-muted); }
+    .fan-cap { font-family: var(--font-serif); font-size: 1.05rem; margin: 0.5rem 0 0.25rem; color: var(--text); }
+    .fan-src { font-size: 0.78rem; font-style: italic; color: var(--text-muted); margin: 0; }
+
+    .plates-stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    figure.plate {
+      margin: 0; padding: 0.8rem; border-radius: 14px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    figure.plate:hover { transform: translateY(-2px); border-color: var(--terracotta-border); }
+    figure.plate img {
+      width: 100%; display: block; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--plate-bg);
+    }
+    figure.plate img.portrait { max-height: 330px; object-fit: contain; background: #eef4f8; }
+    figure.plate figcaption {
+      margin-top: 0.65rem; font-size: 0.8rem; line-height: 1.55; color: var(--text-muted);
+    }
+    figure.plate figcaption strong { color: var(--text); font-weight: 600; }
+
+    /* Pull quote */
+    .pullquote {
+      margin: 2.5rem auto; padding: 1.75rem 1.25rem; max-width: 48rem; text-align: center;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .pullquote .guj { font-size: clamp(1.2rem, 2.8vw, 1.65rem); line-height: 1.5; }
+    .pullquote cite {
+      display: block; margin-top: 0.6rem; font-style: normal;
+      font-size: 0.84rem; color: var(--text-muted);
+    }
+
+    /* Interactive Generation Dial */
+    .gen-dial {
+      padding: 2.25rem 1.5rem; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.85rem;
+    }
+    .gen-badge { display: inline-flex; align-items: baseline; gap: 0.65rem; }
+    .gen-badge .num {
+      font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 3.8rem);
+      line-height: 1; color: var(--terracotta);
+    }
+    .gen-badge .tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+    .gen-body { max-width: 40rem; min-height: 130px; }
+    .gen-body h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 400; margin: 0 0 0.25rem; }
+    .gen-body .guj { font-size: 1.15rem; margin-bottom: 0.55rem; }
+    .gen-body p { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.45rem; }
+    .gen-body .ev { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ok); }
+    .gen-slider-row {
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+    .gen-slider-row input[type="range"] {
+      width: min(300px, 56vw); accent-color: var(--terracotta); cursor: pointer;
+    }
+
+    /* Milestones Grid */
+    .milestones {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem; margin-top: 2rem;
+    }
+    .ms-card {
+      padding: 1rem 1.1rem; border-radius: 12px;
+      background: var(--card-bg); border: 1px solid var(--border);
+    }
+    .ms-card .yr { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--terracotta); }
+    .ms-card .t { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; margin: 0.2rem 0 0.35rem; }
+    .ms-card p { font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+    /* Interactive Route Map */
+    .map-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: center; margin-top: 1.25rem;
+    }
+    @media (min-width: 820px) { .map-grid { grid-template-columns: 1.35fr 0.85fr; } }
+    .map-panel { padding: 1rem; }
+    .map-info { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .map-info p { font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.65; }
+    .map-pin { cursor: pointer; }
+
+    /* Open river / mystery cards */
+    .mystery-box {
+      padding: 1.35rem 1.45rem; border-radius: 14px;
+      background: var(--card-bg); border: 1px dashed var(--border-hover);
+    }
+    .mystery-box h3 { color: var(--terracotta); font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .mystery-box p { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.7rem; }
+    .mystery-box p:last-child { margin-bottom: 0; }
+
+    .gaps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem; margin: 1.25rem 0 2.25rem;
+    }
+    .gap-card {
+      padding: 1.1rem 1.2rem; border-radius: 12px;
+      background: var(--card-bg); border: 1px dashed var(--border-hover);
+    }
+    .gap-card strong { display: block; font-size: 0.9rem; color: var(--text); margin-bottom: 0.3rem; }
+    .gap-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.55; }
+
+    /* Sources */
+    .sources-box { padding: 1.5rem 1.65rem; }
+    .sources-box ol {
+      margin: 0.85rem 0 0; padding-left: 1.25rem;
+      font-size: 0.83rem; color: var(--text-muted); line-height: 1.65;
+    }
+    .sources-box li { margin-bottom: 0.55rem; }
+    .sources-box strong { color: var(--text); font-weight: 600; }
+
+    /* Branching Parent -> Children Pedigree Tree + Horizontal Generation Divisions */
+    .tree-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.1rem;
+    }
+    .tree-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .zoom-group {
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; background: var(--card-bg);
+    }
+    .zoom-group button {
+      background: transparent; border: none; padding: 0.38rem 0.65rem;
+      font-size: 0.76rem; color: var(--text-muted); cursor: pointer;
+    }
+    .zoom-group button:hover { color: var(--terracotta); background: var(--card-hover); }
+    .zoom-group .zval {
+      font-family: var(--font-mono); border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border); color: var(--text);
+    }
+
+    .ftree-wrap { overflow-x: auto; padding: 16px 10px 22px; }
+    .ftree-stage {
+      display: inline-block; min-width: 100%; position: relative;
+      padding-left: 118px; padding-right: 18px;
+    }
+    .gen-bands { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .gen-band { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border); }
+    .gen-band.first { border-top: none; }
+    .gen-band.alt { background: var(--band-alt); }
+    .gen-band-lbl {
+      position: sticky; left: 8px; margin-top: 8px;
+      display: inline-flex; flex-direction: column; gap: 1px;
+      padding: 5px 8px; border-radius: 7px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      width: 96px; line-height: 1.25;
+    }
+    .gen-band-lbl strong {
+      font-family: var(--font-mono); color: var(--terracotta);
+      font-size: 10px; letter-spacing: 0.06em;
+    }
+    .gen-band-lbl span { color: var(--text-muted); font-size: 9.5px; }
+
+    .ftree, .ftree ul {
+      display: flex; justify-content: center; align-items: flex-start;
+      padding: 26px 0 0 0; margin: 0; list-style: none; position: relative;
+    }
+    .ftree { padding-top: 0; z-index: 1; }
+    .ftree li {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; padding: 26px 6px 0 6px;
+    }
+    .ftree > li { padding-top: 0; }
+    .ftree li::before, .ftree li::after {
+      content: ''; position: absolute; top: 0; right: 50%;
+      border-top: 2px solid var(--border-hover); width: 50%; height: 26px;
+      pointer-events: none;
+    }
+    .ftree li::after { right: auto; left: 50%; border-left: 2px solid var(--border-hover); }
+    .ftree > li::before, .ftree > li::after,
+    .ftree li:only-child::before, .ftree li:only-child::after { display: none; }
+    .ftree li:only-child { padding-top: 0; }
+    .ftree li:first-child::before, .ftree li:last-child::after { border: 0 none; }
+    .ftree li:last-child::before { border-right: 2px solid var(--border-hover); border-radius: 0 6px 0 0; }
+    .ftree li:first-child::after { border-radius: 6px 0 0 0; }
+    .ftree ul::before {
+      content: ''; position: absolute; top: 0; left: 50%; margin-left: -1px;
+      border-left: 2px solid var(--border-hover); width: 0; height: 26px;
+      pointer-events: none;
+    }
+    .ftree-node { display: inline-flex; align-items: center; min-height: 86px; }
+    .ftree-couple {
+      display: inline-flex; align-items: stretch; gap: 6px; padding: 6px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+    }
+    .ftree-couple.main { border-color: var(--terracotta-border); }
+    .ftree-plus { align-self: center; font-size: 11px; color: var(--terracotta); font-weight: 600; }
+
+    .pnode {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; text-align: left; width: 148px; flex-shrink: 0; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+    .pnode:hover { border-color: var(--terracotta); background: var(--card-hover); transform: translateY(-1px); }
+    .pnode.mys { border-style: dashed; background: var(--bg); }
+    .pnode .top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+      font-size: 11.5px; font-weight: 600; line-height: 1.28; color: var(--text);
+    }
+    .pnode .g { font-family: var(--font-guj); font-size: 11px; color: var(--terracotta); line-height: 1.25; }
+    .pnode .r { font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
+
+    /* Dialogs */
+    dialog {
+      background: var(--card-bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.25rem; max-width: min(880px, 94vw); max-height: 90vh; overflow: auto;
+    }
+    dialog#profile { max-width: min(520px, 94vw); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    .dlg-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);
+    }
+    .dlg-close {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.76rem; cursor: pointer;
+    }
+    .dlg-close:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    #lb-img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); background: var(--plate-bg); }
+    #lb-cap { font-size: 0.84rem; color: var(--text-muted); margin: 0.85rem 0 0; }
+    #who h3 { font-size: 1.55rem; margin: 0.35rem 0 0.2rem; }
+    #who .meta-box {
+      font-size: 0.8rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.7rem 0.85rem; margin: 0.75rem 0; color: var(--text-muted);
+    }
+    #who .meta-box strong { color: var(--text); }
+    #who p { font-size: 0.9rem; line-height: 1.65; color: var(--text); margin: 0 0 0.85rem; }
+    #who ul { margin: 0.45rem 0 0; padding-left: 1.15rem; font-size: 0.8rem; color: var(--text-muted); }
+    #who li { margin-bottom: 0.3rem; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border); padding: 2rem 0 3rem;
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="bar" aria-hidden="true"></div>
+
+  <!-- Top Nav -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">Patel <span>&middot;</span> Davalpura</a>
+      <div class="nav-links">
+        <a href="#ink">I. Register</a>
+        <a href="#line">Generations</a>
+        <a href="#brothers">II. 26 Fields</a>
+        <a href="#indore">III. Indore</a>
+        <a href="#journey">IV. Map</a>
+        <a href="#nani">V. Other River</a>
+        <a href="#tree">VI. Tree</a>
+        <a href="#gaps">VII. Sources</a>
+      </div>
+      <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="wrap">
+      <div class="kicker">Family Chronicle &middot; Davalpura, Gujarat &rarr; Indore, MP</div>
+      <h1>Five generations<br>from the fields<br><em>of Charotar</em></h1>
+      <p class="guj hero-guj" lang="gu">ઝવેરભાઈથી આગળ · દાવલપુરા થી ઈન્દોર</p>
+      <p class="hero-lede">
+        In June 1939 a village clerk in the Princely State of Baroda dipped his pen into ink and wrote the name <strong>Babarbhai Zaverbhai</strong> onto a record of rights in Davalpura. Eighty-five years of handwritten mutations and one 2007 IPO prospectus trace five verified generations from those rice and tobacco fields to a listed pharmaceutical manufacturer in Indore.
+      </p>
+      <div class="legend">
+        <span class="legend-item"><span class="dot rec"></span> Record-backed</span>
+        <span class="legend-item"><span class="dot mem"></span> Family memory</span>
+        <span class="legend-item"><span class="dot mys"></span> Open mystery</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Archival Plates Carousel -->
+    <section id="story" class="block">
+      <div class="fan-head">
+        <div>
+          <div class="kicker">Primary Evidence Archive</div>
+          <h2>The eight plates behind this story</h2>
+        </div>
+        <div class="pill-controls">
+          <button class="pill-btn" onclick="stepFan(-1)">&larr; Prev</button>
+          <span id="fan-idx" class="mono" style="font-size:0.78rem;color:var(--text-muted);padding:0 0.25rem">1 / 8</span>
+          <button class="pill-btn" onclick="stepFan(1)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <div class="card fan-box" onclick="openCurrentFanZoom()">
+        <img id="fan-img" src="plates/vf6_1939_595.jpg" alt="Archival plate">
+        <div class="fan-meta">
+          <span id="fan-yr" class="yr">18 June 1939</span>
+          <span class="hint">Click image to inspect full-size</span>
+        </div>
+        <p id="fan-cap" class="fan-cap"></p>
+        <p id="fan-src" class="fan-src"></p>
+      </div>
+    </section>
+
+    <!-- Chapter I -->
+    <section id="ink" class="block">
+      <div class="two-col">
+        <div class="prose">
+          <div class="kicker">Chapter I &middot; Davalpura, Baroda State</div>
+          <h2>The ink in the register</h2>
+          <p class="guj guj-sub" lang="gu">હક્ક પત્રકના પાનાં</p>
+          <p><strong>Davalpura</strong> sits two kilometres outside Petlad in Gujarat's <strong>Charotar</strong> tract—fertile alluvial soil long known for paddy, vegetables, and tobacco. Today it belongs to Anand district (carved from Kheda in 1997), with roughly 360 households and a literacy rate above ninety-eight percent.</p>
+          <p>Before 1949, Petlad Mahal was not British India at all. It was part of the <strong>Princely State of Baroda</strong> under Maharaja Sayajirao Gaekwad III—the state that opened the Anand–Petlad railway in May 1890, backed Petlad's public library movement from 1906, and made primary education compulsory across its talukas in 1907.</p>
+          <p>On Davalpura's modern rolls, seven or eight unrelated men share the name <em>Ranchhodbhai</em>. Only by reading the scanned handwritten mutation registers—the <strong>VF-6 Hak Patrak</strong>—back to 1980, 1962, and 1939 could we separate <strong>Ranchhodbhai Zaverbhai Patel</strong> cleanly from every village namesake: he was one of three sons of <strong>Zaverbhai</strong>.</p>
+        </div>
+        <div class="plates-stack col-plates">
+          <figure class="plate" onclick="openZoom('plates/vf6_1939_595.jpg','Entry 595 (18 June 1939): Earliest verified Baroda State entry naming Babarbhai Zaverbhai on Surveys 220/1, 221, and 223.')">
+            <img src="plates/vf6_1939_595.jpg" alt="1939 VF-6 Entry 595" loading="lazy">
+            <figcaption><strong>Entry 595 (18 June 1939):</strong> Earliest Baroda State record naming Babarbhai Zaverbhai on Surveys 220/1, 221, and 223.</figcaption>
+          </figure>
+          <figure class="plate" onclick="openZoom('plates/vf6_1942_653.jpg','Entry 653 (19 June 1942): All three Zaverbhai brothers together — Babarbhai, Haribhai, and Ranchhodbhai.')">
+            <img src="plates/vf6_1942_653.jpg" alt="1942 VF-6 Entry 653" loading="lazy">
+            <figcaption><strong>Entry 653 (19 June 1942):</strong> Names all three brothers together—Babarbhai Zaverbhai, Haribhai, and Ranchhodbhai.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Generation Dial -->
+    <section id="line" class="block">
+      <div class="card gen-dial">
+        <div class="kicker">Generations &middot; Parent to Children</div>
+        <div class="gen-badge">
+          <span id="gnum" class="num">II</span>
+          <span id="gof" class="tag">Gen II &middot; Earliest Verified Ancestor</span>
+        </div>
+        <div class="gen-body" aria-live="polite">
+          <h3 id="gname">Zaverbhai Patel &rarr; 3 Sons</h3>
+          <div id="gguj" class="guj" lang="gu">ઝવેરભાઈ પટેલ</div>
+          <p id="gnote"></p>
+          <div id="gev" class="ev"></div>
+        </div>
+        <div class="gen-slider-row">
+          <button class="pill-btn" onclick="stepGen(-1)">&larr; Earlier</button>
+          <input id="grange" type="range" min="0" max="5" value="1" oninput="setGen(+this.value)" aria-label="Generation">
+          <button class="pill-btn" onclick="stepGen(1)">Later &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter II -->
+    <section id="brothers" class="block">
+      <div class="two-col flip">
+        <div class="prose">
+          <div class="kicker">Chapter II &middot; 1943–1980</div>
+          <h2>Three brothers, twenty-six fields</h2>
+          <p class="guj guj-sub" lang="gu">ત્રણ ભાઈઓ, છવ્વીસ ખેતર</p>
+          <p>In March 1943, <strong>Patidar Ranchhodbhai Zaverbhai</strong> expanded the family holdings in Davalpura—buying Survey 11 and two neighbouring plots with Haribhai on 15 March (Entry 694), and eight days later solely purchasing the 1.12-hectare paddy field <em>Bamaniyu</em> (Survey 180, Entry 695). On <strong>16 January 1947</strong>, seven months before Independence, Ranchhodbhai and Haribhai divided eleven parcels between them (Entry 802).</p>
+          <p>Then came the village's defining family document. On <strong>15 July 1962</strong> (Entry 1631), all three sons of Zaverbhai—<strong>Babarbhai, Ranchhodbhai, and Haribhai</strong>—appeared before the Davalpura clerk. Babarbhai and Haribhai had no children of their own, and Ranchhodbhai was already in old age. Together, the three brothers partitioned all <strong>twenty-six parcels</strong> of rice and tobacco land directly among Ranchhodbhai's five sons: <strong>Chhotabhai, Jethabhai, Bhailalbhai, Purushottam, and Gordhanbhai</strong>.</p>
+        </div>
+        <div class="plates-stack col-plates">
+          <figure class="plate" onclick="openZoom('plates/vf6_1947_802.jpg','Entry 802 (16 January 1947): Pre-Independence partition of 11 parcels between Ranchhodbhai and Haribhai Zaverbhai, preserving Old Baroda State Khata Nos. 175, 215, 264.')">
+            <img src="plates/vf6_1947_802.jpg" alt="1947 VF-6 Entry 802" loading="lazy">
+            <figcaption><strong>Entry 802 (16 Jan 1947):</strong> Seven months before Independence—11 parcels divided between Ranchhodbhai and Haribhai; margin cites Old Khata Nos. 175, 215, 264.</figcaption>
+          </figure>
+          <figure class="plate" onclick="openZoom('plates/vf6_1962_1631.jpg','Entry 1631 (15 July 1962): Babarbhai, Ranchhodbhai, and Haribhai divide 26 parcels among Ranchhodbhai’s 5 sons.')">
+            <img src="plates/vf6_1962_1631.jpg" alt="1962 VF-6 Entry 1631" loading="lazy">
+            <figcaption><strong>Entry 1631 (15 Jul 1962):</strong> The three Zaverbhai brothers voluntarily partition 26 fields among Ranchhodbhai's five sons.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <blockquote class="pullquote">
+        <div class="guj" lang="gu">ઓલાદ તેમજ ફરજંદ ન હોવાથી તેમજ રણછોડભાઈ વૃદ્ધાવસ્થામાં હોવાથી</div>
+        <cite>"Having no children of their own, and Ranchhodbhai being in old age…" — Davalpura VF-6 Entry 1631, 15 July 1962</cite>
+      </blockquote>
+
+      <div class="two-col">
+        <div class="prose">
+          <h3>The seven children of Ranchhodbhai</h3>
+          <p>Between July 1962 and July 1980, Ranchhodbhai Zaverbhai passed away. His brother Haribhai lived until <strong>23 July 1980</strong>. When Haribhai's Khata 224 fields (Surveys 53/1/1 and 253/4, bought in June 1961) passed by inheritance four months later, the clerk wrote down all <strong>seven children</strong> of Ranchhodbhai Zaverbhai in one paragraph.</p>
+          <p>Five sons: <strong>Chhotabhai</strong> (d. 30 Apr 1982, leaving widow Sakhiben, son Dineshbhai, and daughters Ushaben and Bhartiben), <strong>Jethabhai</strong> (rooted in Davalpura until his passing on 27 Jul 2023), <strong>Bhailalbhai</strong> (succeeded by widow Kashiben and son Satishbhai), <strong>Purushottam</strong> (<em>Parsottam</em> in the ledger), and <strong>Gordhanbhai</strong>. And two daughters preserved in the permanent record: <strong>Shardaben</strong> and <strong>Revaben</strong>.</p>
+        </div>
+        <div class="plates-stack col-plates">
+          <figure class="plate" onclick="openZoom('plates/vf6_1980_2209.jpg','Entry 2209 (26 November 1980): Haribhai Zaverbhai varsai naming all 7 children of Ranchhodbhai Zaverbhai.')">
+            <img src="plates/vf6_1980_2209.jpg" alt="1980 VF-6 Entry 2209" loading="lazy">
+            <figcaption><strong>Entry 2209 (26 Nov 1980):</strong> Proves Zaverbhai's generation and names all five sons and two daughters of Ranchhodbhai Zaverbhai.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III -->
+    <section id="indore" class="block">
+      <div class="two-col">
+        <div class="prose">
+          <div class="kicker">Chapter III &middot; 1934–2026</div>
+          <h2>From Alembic to Alpa</h2>
+          <p class="guj guj-sub" lang="gu">દાવલપુરા થી અલ્પા લેબોરેટરીઝ</p>
+          <p><strong>Purushottam Ranchhodbhai Patel</strong> was born on <strong>1 May 1934</strong> in the final decade of Baroda State. He earned a <strong>Bachelor of Science from Gujarat University</strong> and qualified as a manufacturing chemist.</p>
+          <p>Forty kilometres from Petlad stood Vadodara's pioneering <strong>Alembic Chemical Works</strong>, founded in 1907 under Baroda State patronage by Prof. T.K. Gajjar and B.D. Amin. In the <strong>1950s</strong>, Purushottam began his career as a medical representative for Alembic Limited and Alembic Chemical Works Co. Ltd., travelling between <strong>Ujjain and Indore</strong>.</p>
+          <p>In <strong>1967</strong>, with co-founders Mahendra Singh Chawla and Pravin C. Shah, he co-founded <strong>M/s Alpa Laboratories</strong> from a small unit in Indore (104, Usha Nagar). An early breakthrough with <em>Oxytetracycline</em> injections established a foothold across South India. Forty years later, in <strong>July 2007</strong>—just two months after the five brothers' branches signed their formal Davalpura partition in May—Alpa Laboratories listed on the BSE and NSE.</p>
+        </div>
+        <div class="plates-stack col-plates">
+          <figure class="plate" onclick="openZoom('plates/purushottam_portrait.jpg','Purshottam Bhai Patel (1 May 1934 – 31 January 2026) — Founder of Alpa Laboratories, Eye, Skin & Body Donor.')">
+            <img class="portrait" src="plates/purushottam_portrait.jpg" alt="Portrait of Purshottam Bhai Patel" loading="lazy">
+            <figcaption><strong>Purshottam Bhai Patel (1 May 1934 – 31 Jan 2026):</strong> Founder of Alpa Laboratories; honored in his passing at age 91 as an <em>Eye, Skin &amp; Body Donor</em>.</figcaption>
+          </figure>
+          <figure class="plate" onclick="openZoom('plates/prospectus_2007_bio.jpg','Alpa Laboratories Limited Final Prospectus (19 July 2007), p. 84: Official biography of Mr. Purushottam R. Patel.')">
+            <img src="plates/prospectus_2007_bio.jpg" alt="2007 SEBI Prospectus p. 84" loading="lazy">
+            <figcaption><strong>SEBI Final Prospectus (19 Jul 2007, p. 84):</strong> Confirms Gujarat University B.Sc., 1950s Alembic career in Ujjain &amp; Indore, and 1967 founding.</figcaption>
+          </figure>
+          <figure class="plate" onclick="openZoom('plates/vf6_1943_695.jpg','Entry 695 (1 June 1943): Patidar Ranchhodbhai Zaverbhai buying Survey 180 (Bamaniyu) just after Purushottam turned nine.')">
+            <img src="plates/vf6_1943_695.jpg" alt="1943 VF-6 Entry 695" loading="lazy">
+            <figcaption><strong>Entry 695 (1 Jun 1943):</strong> Just after Purushottam turned nine, his father <em>Patidar Ranchhodbhai Zaverbhai</em> bought Survey 180 (<em>Bamaniyu</em>).</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="milestones">
+        <div class="ms-card"><div class="yr">1950s</div><div class="t">Alembic (Malwa)</div><p>B.Sc. Gujarat Univ. &rarr; medical rep in Ujjain &amp; Indore.</p></div>
+        <div class="ms-card"><div class="yr">1967</div><div class="t">Alpa Partnership</div><p>Co-founded at Usha Nagar, Indore; Oxytetracycline breakthrough.</p></div>
+        <div class="ms-card"><div class="yr">1988–99</div><div class="t">Pigdamber Plant</div><p>Pvt Ltd (1988), Public Ltd (1998), WHO-GMP plant at Rau (1999).</p></div>
+        <div class="ms-card"><div class="yr">May–Jul 2007</div><div class="t">Partition &amp; IPO</div><p>5-branch Davalpura partition (May) &amp; BSE/NSE IPO (July).</p></div>
+        <div class="ms-card"><div class="yr">2016–2026</div><div class="t">Legacy (Aged 91)</div><p>Concluded 49-year CMD tenure (Apr 2016); passed away <strong>31 Jan 2026</strong>, honored as an Eye, Skin &amp; Body Donor.</p></div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Interactive Map -->
+    <section id="journey" class="block">
+      <div class="kicker">Chapter IV &middot; Geography</div>
+      <h2>The road from Charotar to Malwa</h2>
+      <p class="guj" style="font-size:1.2rem;margin:0 0 0.5rem" lang="gu">દાવલપુરા થી ઈન્દોર</p>
+
+      <div class="map-grid">
+        <div class="card map-panel">
+          <svg viewBox="0 0 640 340" style="width:100%;height:auto;display:block" role="img" aria-label="Migration route from Davalpura to Indore">
+            <line x1="330" y1="25" x2="315" y2="315" stroke="var(--border-hover)" stroke-width="1.5" stroke-dasharray="5 5" />
+            <text x="80" y="34" fill="var(--text-muted)" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2">GUJARAT</text>
+            <text x="395" y="34" fill="var(--text-muted)" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2">MADHYA PRADESH</text>
+            <path d="M 120 190 Q 180 210, 215 220 T 465 145 Q 495 165, 510 205" fill="none" stroke="var(--terracotta)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <g class="map-pin" onclick="setStop(0)"><circle id="pin-0" cx="120" cy="190" r="9" fill="var(--terracotta)" /><text x="120" y="166" text-anchor="middle" fill="var(--text)" font-family="Newsreader,Georgia,serif" font-size="14">1. Davalpura</text></g>
+            <g class="map-pin" onclick="setStop(1)"><circle id="pin-1" cx="215" cy="220" r="7" fill="var(--text-muted)" /><text x="215" y="250" text-anchor="middle" fill="var(--text)" font-family="Newsreader,Georgia,serif" font-size="14">2. Vadodara</text></g>
+            <g class="map-pin" onclick="setStop(2)"><circle id="pin-2" cx="465" cy="145" r="7" fill="var(--text-muted)" /><text x="465" y="122" text-anchor="middle" fill="var(--text)" font-family="Newsreader,Georgia,serif" font-size="14">3. Ujjain</text></g>
+            <g class="map-pin" onclick="setStop(3)"><circle id="pin-3" cx="510" cy="205" r="7" fill="var(--text-muted)" /><text x="510" y="236" text-anchor="middle" fill="var(--text)" font-family="Newsreader,Georgia,serif" font-size="14">4. Indore (Rau)</text></g>
+          </svg>
+        </div>
+        <div class="card map-info">
+          <div id="stop-era" class="kicker">1860s – Present</div>
+          <h3 id="stop-title" style="margin:0">Davalpura &amp; Petlad</h3>
+          <p id="stop-desc"></p>
+          <div class="pill-controls" style="margin-top:0.25rem">
+            <button class="pill-btn" onclick="stepStop(-1)">&larr; Prev</button>
+            <button class="pill-btn" onclick="stepStop(1)">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter V: The Other River -->
+    <section id="nani" class="block">
+      <div class="two-col">
+        <div class="prose">
+          <div class="kicker">Chapter V &middot; Kamla Ben Patel's Line</div>
+          <h2>The other river</h2>
+          <p class="guj guj-sub" lang="gu">કમળાબેન પટેલનો પક્ષ</p>
+          <p>Every family is two rivers. Beside the Davalpura fields runs the line of <strong>late Kamla Ben Patel</strong>—recorded explicitly as <em>"Kamlaben Patel w/o Shri P.R. Patel"</em> in the July 2007 SEBI Final Prospectus, and remembered on Purushottam Bhai Patel's February 2026 memorial card as reunited with him in spirit.</p>
+          <p>Together, Purushottam and Kamlaben raised five children—<strong>Kusum &amp; Kaushik Patel</strong> (<strong>Ena Patel</strong>), <strong>Sandhya &amp; Ishwar Patel</strong> (<strong>Surag &amp; Monique Patel</strong>, <strong>Beena &amp; Hasan Minhaj</strong>), <strong>Amita &amp; Jitendra Patel</strong> (<strong>Snehal &amp; Vikas Reddy</strong>, <strong>Pratik Patel</strong>), <strong>Jayesh Patel &amp; Nayana Shenvi</strong> (<strong>Jayana Patel</strong>, <strong>Neil Patel</strong>), and <strong>Chhaya &amp; Sonu Chandel</strong> (<strong>Natasha Chandel</strong>)—along with Nayana's brothers <strong>Darshan Shenvi</strong> and <strong>Kabir &amp; Mona Shenvi</strong> honored beside them on the memorial card, and many great-grandchildren.</p>
+        </div>
+        <div class="mystery-box">
+          <h3>More of this river to come</h3>
+          <p>We have verified Kamlaben P. Patel's name in the 2007 corporate record, but her parents' names and her native village (<em>piyar</em>) remain unwritten.</p>
+          <p>As soon as an elder shares her father's name and village, we can open Gujarat's AnyRoR registers there and trace her line back just like Davalpura.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter VI: Branching Interactive Tree with Generation Divisions -->
+    <section id="tree" class="block">
+      <div class="tree-head">
+        <div>
+          <div class="kicker">Chapter VI &middot; Interactive Pedigree</div>
+          <h2>The tree</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin:0">Directly connected parents to children across six generations. Click any person to inspect sources.</p>
+        </div>
+        <div class="tree-controls">
+          <button id="t-direct" class="pill-btn active" onclick="setTreeMode('direct')">Purushottam &amp; Kamla Ben</button>
+          <button id="t-full" class="pill-btn" onclick="setTreeMode('full')">Full Extended Tree</button>
+          <div class="zoom-group">
+            <button onclick="setTreeZoom(-0.1)" title="Zoom out">&minus;</button>
+            <button id="tz-lbl" class="zval" onclick="setTreeZoom(0,true)" title="Reset zoom">100%</button>
+            <button onclick="setTreeZoom(0.1)" title="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <div id="pedigree" class="card ftree-wrap"></div>
+    </section>
+
+    <!-- Chapter VII: Gaps & Bibliography -->
+    <section id="gaps" class="block">
+      <div class="kicker">Chapter VII &middot; Next Clues</div>
+      <h2>Help us fill it in</h2>
+      <div class="gaps-grid">
+        <div class="gap-card"><strong>Kamla Ben Patel's parents &amp; piyar</strong><p>Father's name, mother's name, and ancestral village of late Kamla Ben Patel.</p></div>
+        <div class="gap-card"><strong>Ranchhodbhai's wife</strong><p>Name and natal village of Ranchhodbhai Zaverbhai Patel's wife.</p></div>
+        <div class="gap-card"><strong>Ranchhodbhai's death year</strong><p>Narrowed to July 1962 – July 1980 by VF-6 Entries 1631 &amp; 2209.</p></div>
+        <div class="gap-card"><strong>Gen I — Zaverbhai's father</strong><p>Request Old Baroda State Khata Nos. 175, 215, 264 at Petlad Mamlatdar / Gujarat State Archives.</p></div>
+        <div class="gap-card"><strong>Dineshbhai reconciliation</strong><p>Confirm if Dineshbhai Chhotabhai (Entries 2261/2283) is the Alpa Labs (India) Ltd Director.</p></div>
+        <div class="gap-card"><strong>Photographs &amp; kankotris</strong><p>Portraits of Ranchhodbhai, Haribhai, Babarbhai, or old wedding invitations.</p></div>
+      </div>
+
+      <div class="card sources-box">
+        <h3>Where it all comes from</h3>
+        <ol>
+          <li><strong>Alpa Laboratories Limited, Final Prospectus</strong> (19 July 2007, 206 pp.), RoC/SEBI: pp. 1, 22, 41–46, 63–64, 79–84, 89–97, 105–119.</li>
+          <li><strong>Gujarat Revenue Department (AnyRoR), Davalpura (દાવલપુરા - 014)</strong> — Scanned handwritten VF-6 <em>Hak Patrak</em> Entries 585 &amp; 595 (1939), 653 (1942), 694 &amp; 695 (1943), 802 (16 Jan 1947, Old Khata Nos. 175, 215, 264), 1584 (1 Jun 1961), 1631 (15 Jul 1962), 2209 (26 Nov 1980), 2261 (14 Nov 1982), and 2283 (7 Jan 1984).</li>
+          <li><strong>Gujarat AnyRoR Digital VF-6</strong> — Entries 2813 (18 May 2007), 4095 (4 Sep 2024), 4134 (30 Jan 2025), and Khata 525.</li>
+          <li><strong>Alpa Laboratories corporate filings &amp; historical context</strong> — 1967 Oxytetracycline breakthrough, Apr 2016 conclusion of Purushottam R. Patel's CMD tenure; Anand–Petlad Railway (May 1890); Baroda State compulsory education (1907) &amp; Alembic Chemical Works (Baroda, 1907).</li>
+          <li><strong>Purshottam Bhai Patel — Celebration of Life Memorial Card (3 February 2026, Indore)</strong>: confirms exact dates (1 May 1934 – 31 January 2026), Eye, Skin &amp; Body Donor legacy, late Kamla Ben Patel, all 5 children &amp; spouses, 8 grandchildren, and Nayana Shenvi's brothers (Darshan, Kabir &amp; Mona).</li>
+          <li><strong>Family oral testimony</strong> — December 2026 intake. Living relatives appear by name only, with personal IDs, exact birth dates, and addresses omitted.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>PATEL FAMILY ARCHIVE &middot; DAVALPURA &rarr; INDORE</span>
+      <span>UNLISTED FAMILY EDITION</span>
+    </div>
+  </footer>
+
+  <!-- Zoom Dialog -->
+  <dialog id="lightbox">
+    <div class="dlg-head">
+      <span>Primary Archival Plate</span>
+      <button class="dlg-close" onclick="this.closest('dialog').close()">Close &times;</button>
+    </div>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </dialog>
+
+  <!-- Profile Dialog -->
+  <dialog id="profile">
+    <div class="dlg-head">
+      <span>Person &amp; Evidence</span>
+      <button class="dlg-close" onclick="this.closest('dialog').close()">Close &times;</button>
+    </div>
+    <div id="who"></div>
+  </dialog>
+
+  <script>
+    // Theme toggle synced with pratikpa.tel
+    const themeBtn = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (themeIcon) themeIcon.className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+    setTheme(localStorage.getItem('theme') || 'dark');
+
+    // Archival Plates Carousel
+    const PLATES = [
+      { yr:'18 June 1939', img:'plates/vf6_1939_595.jpg', cap:'Entry 595 — Earliest verified Baroda State record naming Babarbhai Zaverbhai on Surveys 220/1, 221, and 223.', src:'Davalpura VF-6 Hak Patrak · Petlad Mahal, Baroda State' },
+      { yr:'19 June 1942', img:'plates/vf6_1942_653.jpg', cap:'Entry 653 — All three Zaverbhai brothers (Babarbhai, Haribhai, and Ranchhodbhai) recorded together as equal co-holders.', src:'Davalpura VF-6 Hak Patrak · Surveys 220/1, 221, 223' },
+      { yr:'1 June 1943', img:'plates/vf6_1943_695.jpg', cap:'Entry 695 — Patidar ("પા.") Ranchhodbhai Zaverbhai purchases the 1.12-hectare paddy field Bamaniyu (Survey 180) via deed dated 23 March 1943.', src:'Davalpura VF-6 Hak Patrak · Survey 180' },
+      { yr:'16 January 1947', img:'plates/vf6_1947_802.jpg', cap:'Entry 802 — Pre-Independence partition of 11 parcels between Ranchhodbhai and Haribhai Zaverbhai, citing Old Baroda State Khata Nos. 175, 215, and 264.', src:'Davalpura VF-6 Hak Patrak · Survey 11' },
+      { yr:'15 July 1962', img:'plates/vf6_1962_1631.jpg', cap:'Entry 1631 — Babarbhai, Ranchhodbhai ("in old age"), and Haribhai voluntarily divide 26 ancestral parcels among Ranchhodbhai’s five sons.', src:'Davalpura VF-6 Hak Patrak · Survey 220/A/1' },
+      { yr:'26 November 1980', img:'plates/vf6_1980_2209.jpg', cap:'Entry 2209 — Haribhai Zaverbhai’s varsai (d. 23 July 1980), proving Zaverbhai’s generation and listing all 7 children of Ranchhodbhai Zaverbhai.', src:'Davalpura VF-6 Hak Patrak · Khata 224' },
+      { yr:'19 July 2007', img:'plates/prospectus_2007_bio.jpg', cap:'Official IPO Prospectus biography of Mr. Purushottam R. Patel — Gujarat University B.Sc., 1950s Alembic career in Ujjain & Indore, and 1967 co-founding of Alpa Laboratories.', src:'Alpa Laboratories Limited Final Prospectus, p. 84 (SEBI)' },
+      { yr:'1 May 1934 – 31 Jan 2026', img:'plates/purushottam_portrait.jpg', cap:'Purshottam Bhai Patel (aged 91) — Founder of Alpa Laboratories, lovingly remembered as an Eye, Skin & Body Donor.', src:'Celebration of Life Memorial Card, 3 February 2026 (Indore)' }
+    ];
+    let fanIdx = 0;
+    function renderFan() {
+      const p = PLATES[fanIdx];
+      document.getElementById('fan-img').src = p.img;
+      document.getElementById('fan-yr').textContent = p.yr;
+      document.getElementById('fan-idx').textContent = `${fanIdx + 1} / ${PLATES.length}`;
+      document.getElementById('fan-cap').textContent = p.cap;
+      document.getElementById('fan-src').textContent = p.src;
+    }
+    function stepFan(d) { fanIdx = (fanIdx + d + PLATES.length) % PLATES.length; renderFan(); }
+    function openCurrentFanZoom() { const p = PLATES[fanIdx]; openZoom(p.img, p.cap + ' — ' + p.src); }
+    function openZoom(src, cap) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      document.getElementById('lightbox').showModal();
+    }
+
+    // Generation Dial (Parent -> Children)
+    const GENS = [
+      { num:'I', tag:'Gen I · c. 1840s–1860s · Origins', name:"Zaverbhai's Father (Open Mystery)", guj:'ઝવેરભાઈના પિતા (અજ્ઞાત)', note:'Parent of Zaverbhai Patel in Davalpura, Petlad Mahal (Baroda State). Online scans stop around 1931; target Old Baroda State Khata Nos. 175, 215, 264 at Petlad Record Room.', ev:'○ Open mystery' },
+      { num:'II', tag:'Gen II · est. 1865–1880 · Earliest Verified Ancestor', name:'Zaverbhai Patel → 3 Sons', guj:'ઝવેરભાઈ પટેલ', note:'Earliest record-backed patriarch of Davalpura. Father of three Patidar landholding sons: Babarbhai Zaverbhai, Ranchhodbhai Zaverbhai, and Haribhai Zaverbhai.', ev:'● Record-backed · VF-6 Entries 595, 653, 1631, 2209' },
+      { num:'III', tag:'Gen III · 1895–1980 · Zaverbhai Brothers', name:'Ranchhodbhai Zaverbhai Patel → 7 Children', guj:'રણછોડભાઈ ઝવેરભાઈ પટેલ', note:'Alongside childless brothers Babarbhai and Haribhai, partitioned 26 Davalpura parcels in July 1962. Father of 5 sons (Chhotabhai, Jethabhai, Bhailalbhai, Purushottam, Gordhanbhai) and 2 daughters (Shardaben, Revaben).', ev:'● Record-backed · 2007 SEBI Prospectus p. 83 & VF-6 Entries 653–2209' },
+      { num:'IV', tag:'Gen IV · 1934–2026 · Davalpura to Indore', name:'Purushottam R. Patel & Late Kamla Ben Patel → 5 Children', guj:'પુરુષોત્તમભાઈ રણછોડભાઈ અને સ્વ. કમળાબેન પટેલ', note:'1 May 1934 – 31 January 2026 (aged 91; Eye, Skin & Body Donor); co-founded Alpa Laboratories (1967). Parents of Kusum, Sandhya, Amita, Jayesh, and Chhaya (with 6 siblings in Davalpura).', ev:'● Record-backed · 2007 SEBI Prospectus pp. 83–84 · VF-6 Entries 1631–2813 · Feb 2026 Memorial Card' },
+      { num:'V', tag:'Gen V · Purushottam & Kamla Ben’s 5 Children', name:'Five Families → 8 Grandchildren', guj:'પાંચ પરિવારો', note:'Kusum & Kaushik Patel (Ena) · Sandhya & Ishwar Patel (Surag & Monique; Beena & Hasan Minhaj) · Amita & Jitendra Patel (Snehal & Vikas Reddy; Pratik) · Jayesh Patel & Nayana Shenvi (Jayana; Neil) · Chhaya & Sonu Chandel (Natasha Chandel).', ev:'● Memorial Card (Feb 3, 2026) & 2007 SEBI Prospectus Promoter Group' },
+      { num:'VI', tag:'Gen VI · Grandchildren & Great-Grandchildren', name:'Eight Grandchildren & Next Generation', guj:'પૌત્ર-પૌત્રી અને પ્રપૌત્રો', note:'Ena Patel, Surag & Monique Patel, Beena & Hasan Minhaj, Snehal & Vikas Reddy, Pratik Patel, Jayana Patel, Neil Patel, and Natasha Chandel—alongside Davalpura cousins Mehul & Monali Patel and many great-grandchildren.', ev:'● Memorial Card (Feb 3, 2026) · VF-6 Entries 4095, 4134' }
+    ];
+    let genIdx = 1;
+    function setGen(i) {
+      genIdx = Math.max(0, Math.min(GENS.length - 1, i));
+      const g = GENS[genIdx];
+      document.getElementById('gnum').textContent = g.num;
+      document.getElementById('gof').textContent = g.tag;
+      document.getElementById('gname').textContent = g.name;
+      document.getElementById('gguj').textContent = g.guj;
+      document.getElementById('gnote').textContent = g.note;
+      document.getElementById('gev').textContent = g.ev;
+      document.getElementById('grange').value = genIdx;
+    }
+    function stepGen(d) { setGen(genIdx + d); }
+
+    // Interactive Route Map
+    const STOPS = [
+      { era:'1860s – Present', title:'Davalpura & Petlad, Gujarat', desc:'Ancestral Charotar village (360 households, Petlad Taluka, Anand; pre-1949 Baroda State). Connected by the Anand–Petlad railway in 1890; home to Zaverbhai, his three sons, and the 26 ancestral paddy and tobacco fields.' },
+      { era:'1950s · 40 km East', title:'Vadodara (Baroda) — Alembic', desc:'Former capital of Baroda State and home to Alembic Chemical Works (founded 1907). After his B.Sc. from Gujarat University, Purushottam R. Patel began his pharmaceutical career with Alembic.' },
+      { era:'1950s – 1960s · Malwa', title:'Ujjain, Madhya Pradesh', desc:'Early sales territory where Purushottam R. Patel worked as a medical representative for Alembic Chemical Works Co. Ltd., building ties across central India’s medical community.' },
+      { era:'1967 – Present · Indore', title:'Indore (Usha Nagar → Pigdamber, Rau)', desc:'Co-founded M/s Alpa Laboratories in 1967 at Usha Nagar; incorporated 1988; opened the WHO-GMP plant at Pigdamber, Rau in 1999; listed on BSE & NSE in July 2007.' }
+    ];
+    let stopIdx = 0;
+    function setStop(i) {
+      stopIdx = (i + STOPS.length) % STOPS.length;
+      const s = STOPS[stopIdx];
+      document.getElementById('stop-era').textContent = s.era;
+      document.getElementById('stop-title').textContent = s.title;
+      document.getElementById('stop-desc').textContent = s.desc;
+      STOPS.forEach((_, idx) => {
+        const pin = document.getElementById('pin-' + idx);
+        pin.setAttribute('r', idx === stopIdx ? '10' : '6');
+        pin.setAttribute('fill', idx === stopIdx ? 'var(--terracotta)' : 'var(--text-muted)');
+      });
+    }
+    function stepStop(d) { setStop(stopIdx + d); }
+
+    // Branching Parent -> Children Pedigree Tree + Horizontal Generation Divisions
+    const NMAP = {
+      g6:{ id:'g6', name:"Zaverbhai's Father", guj:'ઝવેરભાઈના પિતા', role:'Parent of Zaverbhai', st:'mys', era:'Est. 1840s–1860s', bio:'Open archive target: Old Baroda State Khata Nos. 175, 215, 264 at Petlad Record Room.', cites:['VF-6 Entry 802 (1947).'] },
+      zv:{ id:'zv', name:'Zaverbhai Patel', guj:'ઝવેરભાઈ પટેલ', role:'Father of 3 Sons', st:'rec', era:'Est. b. c. 1865–1880', bio:'Earliest record-backed ancestor; father of Babarbhai, Ranchhodbhai, and Haribhai in Davalpura.', cites:['VF-6 Entries 595, 653, 1631, 2209.'] },
+      zvw:{ id:'zvw', name:"Zaverbhai's Wife", guj:'ઝવેરભાઈના પત્ની', role:'Mother of 3 Sons', st:'mys', era:'Late 1800s', bio:'Name and natal village not yet recorded.', cites:['Open gap.'] },
+      bb:{ id:'bb', name:'Babarbhai Zaverbhai', guj:'બાબરભાઈ ઝવેરભાઈ', role:'No children', st:'rec', era:'Adult 1939 · Alive 1962', bio:'Childless; divided share among Ranchhodbhai’s 5 sons in Jul 1962.', cites:['VF-6 Entries 595, 653, 1631.'] },
+      rc:{ id:'rc', name:'Ranchhodbhai Zaverbhai', guj:'રણછોડભાઈ ઝવેરભાઈ', role:'Father of 7 Children', st:'rec', era:'Est. 1895–1905 · d. 1962–1980', bio:'Patidar farmer of Davalpura; father of Chhotabhai, Jethabhai, Bhailalbhai, Purushottam, Gordhanbhai, Shardaben, and Revaben.', cites:['2007 SEBI Prospectus p. 83; VF-6 Entries 653–2209.'] },
+      mfm:{ id:'mfm', name:"Ranchhodbhai's Wife", guj:'રણછોડભાઈના પત્ની', role:'Mother of 7 Children', st:'mys', era:'Est. 1900–1915', bio:'Ask elders for her name and native village (piyar).', cites:['Open gap GAP-03.'] },
+      hb:{ id:'hb', name:'Haribhai Zaverbhai', guj:'હરીભાઈ ઝવેરભાઈ', role:'No children', st:'rec', era:'d. 23 Jul 1980', bio:'Childless; left Khata 224 directly to Ranchhodbhai’s 7 children.', cites:['VF-6 Entries 653, 1584, 1631, 2209.'] },
+      pr:{ id:'pr', name:'Purushottam R. Patel', guj:'પુરુષોત્તમભાઈ પટેલ', role:'Father of 5 · Alpa Labs Founder', st:'rec', era:'1 May 1934 – 31 Jan 2026', bio:'1 May 1934 – 31 January 2026 (aged 91; Eye, Skin & Body Donor). B.Sc. Gujarat Univ.; Alembic (Ujjain/Indore); co-founder & former CMD of Alpa Laboratories (1967–2016).', cites:['Memorial Card (Feb 3, 2026); 2007 SEBI Prospectus pp. 83–84; VF-6 Entries 1631–4095.'] },
+      kp:{ id:'kp', name:'Late Kamla Ben Patel', guj:'સ્વ. કમળાબેન પટેલ', role:'Mother of 5', st:'rec', era:'Deceased before Jan 31, 2026', bio:'Explicitly named "Kamlaben Patel w/o Shri P.R. Patel" in 2007 Prospectus; mother of Kusum, Sandhya, Amita, Jayesh, and Chhaya.', cites:['2007 SEBI Prospectus PDF pp. 44, 63–64; Memorial Card (Feb 3, 2026).'] },
+      ch:{ id:'ch', name:'Chhotabhai & Sakhiben', guj:'છોટાભાઈ અને સખીબેન', role:'3 Children', st:'rec', era:'d. 30 Apr 1982', bio:'Parents of Dineshbhai, Ushaben, and Bhartiben.', cites:['VF-6 Entries 1631, 2209, 2261, 2283.'] },
+      jt:{ id:'jt', name:'Jethabhai Ranchhodbhai', guj:'જેઠાભાઈ રણછોડભાઈ', role:'2 Sons', st:'rec', era:'d. 27 Jul 2023', bio:'Alpa Labs 2007 Promoter Group; father of Harshadbhai (Mehul & Monali) & Girishbhai (m. Vanitaben).', cites:['VF-6 Entries 1631, 2209, 2813, 4095; 2007 Prospectus.'] },
+      bh:{ id:'bh', name:'Bhailalbhai & Kashiben', guj:'ભાઈલાલભાઈ અને કાશીબેન', role:'1 Son', st:'rec', era:'d. before Feb 2007', bio:'Parents of Satishbhai Bhailalbhai Patel.', cites:['VF-6 Entries 1631, 2209, 2813.'] },
+      gd:{ id:'gd', name:'Gordhanbhai Patel', guj:'ગોરધનભાઈ રણછોડભાઈ', role:'Son of Ranchhodbhai', st:'rec', era:'Alive May 2007', bio:'Co-heir across 1962, 1980, and 2007 partitions.', cites:['VF-6 Entries 1631, 2209, 2813, 4095.'] },
+      sr:{ id:'sr', name:'Shardaben Patel', guj:'શારદાબેન રણછોડભાઈ', role:'Daughter of Ranchhodbhai', st:'rec', era:'Named 1980 & 2024', bio:'Daughter of Ranchhodbhai Zaverbhai; co-heir on Khata 224.', cites:['VF-6 Entries 2209 & 4095.'] },
+      rv:{ id:'rv', name:'Revaben Patel', guj:'રેવાબેન રણછોડભાઈ', role:'Daughter of Ranchhodbhai', st:'rec', era:'Named 1980 & 2024', bio:'Daughter of Ranchhodbhai Zaverbhai; co-heir on Khata 224.', cites:['VF-6 Entries 2209 & 4095.'] },
+      ks:{ id:'ks', name:'Kusum & Kaushik Patel', guj:'કુસુમ અને કૌશિક પટેલ', role:'Parents of Ena', st:'rec', era:'Living', bio:'Daughter of Purushottam & Kamla Ben Patel; parents of Ena Patel.', cites:['2026 Memorial Card; 2007 Prospectus Promoter Group.'] },
+      sd:{ id:'sd', name:'Sandhya & Ishwar Patel', guj:'સંધ્યા અને ઈશ્વર પટેલ', role:'Parents of Surag & Beena', st:'rec', era:'Living', bio:'Daughter of Purushottam & Kamla Ben Patel; parents of Surag & Monique Patel and Beena & Hasan Minhaj.', cites:['2026 Memorial Card; 2007 Prospectus Promoter Group.'] },
+      am:{ id:'am', name:'Amita & Jitendra Patel', guj:'અમિતા અને જીતેન્દ્ર પટેલ', role:'Parents of Snehal & Pratik', st:'rec', era:'Living', bio:'Daughter of Purushottam & Kamla Ben Patel; parents of Snehal & Vikas Reddy and Pratik Patel.', cites:['2026 Memorial Card; 2007 Prospectus PDF pp. 42, 44.'] },
+      jy:{ id:'jy', name:'Jayesh Patel & Nayana Shenvi', guj:'જયેશભાઈ પટેલ અને નયનાબેન શેણવી', role:'Parents of Jayana & Neil', st:'rec', era:'Living', bio:'Son & DIL of Purushottam R. Patel; parents of Jayana & Neil Patel. Nayana’s brothers Darshan Shenvi and Kabir & Mona Shenvi were also honored on the 2026 memorial card.', cites:['2007 SEBI Prospectus pp. 89–90, 93; 2026 Memorial Card.'] },
+      cy:{ id:'cy', name:'Chhaya & Sonu Chandel', guj:'છાયા અને સોનુ ચંદેલ', role:'Parents of Natasha', st:'rec', era:'Living', bio:'Daughter of Purushottam & Kamla Ben Patel; parents of Natasha Chandel.', cites:['2026 Memorial Card; 2007 Prospectus Promoter Group.'] },
+      en:{ id:'en', name:'Ena Patel', guj:'એના પટેલ', role:'Child of Kusum & Kaushik', st:'rec', era:'Living', bio:'Child of Kusum & Kaushik Patel.', cites:['2026 Memorial Card; family confirmation.'] },
+      su:{ id:'su', name:'Surag & Monique Patel', guj:'સુરાગ અને મોનિક પટેલ', role:'Son of Sandhya & Ishwar', st:'rec', era:'Living', bio:'Son of Sandhya & Ishwar Patel; married to Monique Patel.', cites:['2026 Memorial Card; family confirmation.'] },
+      bn:{ id:'bn', name:'Beena & Hasan Minhaj', guj:'બીના અને હસન મિન્હાજ', role:'Daughter of Sandhya & Ishwar', st:'rec', era:'Living', bio:'Daughter of Sandhya & Ishwar Patel; married to Hasan Minhaj.', cites:['2026 Memorial Card; family confirmation.'] },
+      sn:{ id:'sn', name:'Snehal & Vikas Reddy', guj:'સ્નેહલ અને વિકાસ રેડ્ડી', role:'Daughter of Amita & Jitendra', st:'rec', era:'Living', bio:'Daughter of Amita & Jitendra Patel; married to Vikas Reddy.', cites:['2026 Memorial Card; family confirmation.'] },
+      pk:{ id:'pk', name:'Pratik Patel', guj:'પ્રતીક પટેલ', role:'Son of Amita & Jitendra', st:'rec', era:'Living', bio:'Son of Amita & Jitendra Patel.', cites:['2026 Memorial Card; family confirmation.'] },
+      jn:{ id:'jn', name:'Jayana Patel', guj:'જયના પટેલ', role:'Child of Jayesh & Nayana', st:'rec', era:'Living', bio:'Child of Jayesh P. Patel & Nayana Shenvi.', cites:['2007 Prospectus; 2026 Memorial Card.'] },
+      nl:{ id:'nl', name:'Neil Patel', guj:'નીલ પટેલ', role:'Child of Jayesh & Nayana', st:'rec', era:'Living', bio:'Child of Jayesh P. Patel & Nayana Shenvi.', cites:['2007 Prospectus; 2026 Memorial Card.'] },
+      nt:{ id:'nt', name:'Natasha Chandel', guj:'નતાશા ચંદેલ', role:'Child of Chhaya & Sonu', st:'rec', era:'Living', bio:'Child of Chhaya & Sonu Chandel.', cites:['2026 Memorial Card; family confirmation.'] },
+      ch_k:{ id:'ch_k', name:'Dineshbhai, Ushaben & Bhartiben', guj:'દિનેશભાઈ, ઉષાબેન, ભારતીબેન', role:'Children of Chhotabhai', st:'rec', era:'Davalpura', bio:'Children of Chhotabhai & Sakhiben.', cites:['VF-6 Entries 2261, 2283, 2813.'] },
+      hr:{ id:'hr', name:'Harshadbhai & Manjulaben', guj:'હર્ષદભાઈ અને મંજુલાબેન', role:'Son of Jethabhai', st:'rec', era:'Davalpura', bio:'Parents of Mehul & Monali Patel.', cites:['VF-6 Entries 4095, 4134.'] },
+      gr:{ id:'gr', name:'Girishbhai & Vanitaben', guj:'ગીરીશભાઈ અને વનીતાબેન', role:'Son of Jethabhai', st:'rec', era:'Davalpura', bio:'Son of Jethabhai Ranchhodbhai Patel.', cites:['VF-6 Entry 4095 & Khata 525.'] },
+      mm:{ id:'mm', name:'Mehul & Monali Patel', guj:'મેહુલ અને મોનાલી પટેલ', role:'Children of Harshadbhai', st:'rec', era:'Living', bio:'Children of Harshadbhai & Manjulaben Patel.', cites:['VF-6 Entries 4095, 4134.'] },
+      st_k:{ id:'st_k', name:'Satishbhai Patel', guj:'સતીષભાઈ પટેલ', role:'Son of Bhailalbhai', st:'rec', era:'Living', bio:'Son of Bhailalbhai & Kashiben.', cites:['VF-6 Entry 2813.'] }
+    };
+
+    const GEN_META = [
+      { tag:'GEN I',   sub:'c. 1840s–1860s' },
+      { tag:'GEN II',  sub:'est. 1865–1880' },
+      { tag:'GEN III', sub:'1895–1980' },
+      { tag:'GEN IV',  sub:'1934–2026' },
+      { tag:'GEN V',   sub:'Children' },
+      { tag:'GEN VI',  sub:'Grandchildren' }
+    ];
+
+    let treeMode = 'direct', treeZoom = 1;
+    function setTreeMode(m) {
+      treeMode = m;
+      document.getElementById('t-direct').classList.toggle('active', m === 'direct');
+      document.getElementById('t-full').classList.toggle('active', m === 'full');
+      renderPedigree();
+    }
+    function setTreeZoom(delta, reset = false) {
+      treeZoom = reset ? 1 : Math.max(0.55, Math.min(1.25, +(treeZoom + delta).toFixed(2)));
+      const st = document.getElementById('ped-stage');
+      if (st) st.style.zoom = treeZoom;
+      document.getElementById('tz-lbl').textContent = Math.round(treeZoom * 100) + '%';
+    }
+    function nodeBtn(id) {
+      const n = NMAP[id];
+      return `<button class="pnode ${n.st === 'mys' ? 'mys' : ''}" onclick="openProfile('${n.id}')">
+        <div class="top"><span>${n.name}</span><span class="dot ${n.st}" style="margin-top:3px"></span></div>
+        <div class="g" lang="gu">${n.guj}</div>
+        <div class="r">${n.role}</div>
+      </button>`;
+    }
+    function measurePedBands() {
+      const stage = document.getElementById('ped-stage');
+      const bands = document.getElementById('ped-bands');
+      if (!stage || !bands) return;
+      const relTop = el => { let y = 0, c = el; while (c && c !== stage) { y += c.offsetTop; c = c.offsetParent; } return y; };
+      const rows = [];
+      for (let d = 1; d <= GEN_META.length; d++) {
+        const els = [...stage.querySelectorAll(`.ftree-node[data-depth="${d}"]`)];
+        if (!els.length) continue;
+        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: GEN_META[d - 1] });
+      }
+      bands.innerHTML = rows.map((r, i) => {
+        const top = i === 0 ? Math.max(0, r.minY - 8) : Math.round((rows[i - 1].maxY + r.minY) / 2);
+        const bottom = i === rows.length - 1 ? r.maxY + 12 : Math.round((r.maxY + rows[i + 1].minY) / 2);
+        return `<div class="gen-band ${i === 0 ? 'first' : ''} ${i % 2 === 1 ? 'alt' : ''}" style="top:${top}px;height:${Math.max(24, bottom - top)}px">
+          <div class="gen-band-lbl"><strong>${r.meta.tag}</strong><span>${r.meta.sub}</span></div>
+        </div>`;
+      }).join('');
+    }
+    function renderPedigree() {
+      const full = treeMode === 'full';
+      const purush = {
+        ids:['pr','kp'], main:true,
+        children:[
+          { ids:['ks'], children:[{ ids:['en'] }] },
+          { ids:['sd'], children:[{ ids:['su'] }, { ids:['bn'] }] },
+          { ids:['am'], children:[{ ids:['sn'] }, { ids:['pk'] }] },
+          { ids:['jy'], children:[{ ids:['jn'] }, { ids:['nl'] }] },
+          { ids:['cy'], children:[{ ids:['nt'] }] }
+        ]
+      };
+      const rcKids = full ? [
+        { ids:['ch'], children:[{ ids:['ch_k'] }] },
+        { ids:['jt'], children:[{ ids:['hr'], children:[{ ids:['mm'] }] }, { ids:['gr'] }] },
+        { ids:['bh'], children:[{ ids:['st_k'] }] },
+        purush,
+        { ids:['gd'] }, { ids:['sr'] }, { ids:['rv'] }
+      ] : [purush];
+      const zvKids = full ? [
+        { ids:['bb'] },
+        { ids:['rc','mfm'], main:true, children:rcKids },
+        { ids:['hb'] }
+      ] : [{ ids:['rc','mfm'], main:true, children:rcKids }];
+      const root = { ids:['g6'], children:[{ ids:['zv','zvw'], main:true, children:zvKids }] };
+      const draw = (n, depth = 1) => {
+        const box = n.ids.length > 1
+          ? `<div class="ftree-couple ${n.main ? 'main' : ''}">${n.ids.map(nodeBtn).join('<span class="ftree-plus">+</span>')}</div>`
+          : nodeBtn(n.ids[0]);
+        const kids = n.children && n.children.length ? `<ul>${n.children.map(c => draw(c, depth + 1)).join('')}</ul>` : '';
+        return `<li><div class="ftree-node" data-depth="${depth}">${box}</div>${kids}</li>`;
+      };
+      document.getElementById('pedigree').innerHTML = `
+        <div id="ped-stage" class="ftree-stage" style="zoom:${treeZoom}">
+          <div id="ped-bands" class="gen-bands"></div>
+          <ul class="ftree">${draw(root, 1)}</ul>
+        </div>`;
+      measurePedBands();
+      requestAnimationFrame(measurePedBands);
+      setTimeout(measurePedBands, 200);
+    }
+
+    function openProfile(id) {
+      const n = NMAP[id];
+      const lbl = n.st === 'rec' ? '● Record-backed' : n.st === 'mem' ? '◐ Family memory' : '○ Open mystery';
+      document.getElementById('who').innerHTML = `
+        <div class="kicker">${lbl}</div>
+        <h3>${n.name}</h3>
+        <div class="guj" style="font-size:1.1rem" lang="gu">${n.guj}</div>
+        <div class="meta-box"><strong>${n.role}</strong> &middot; ${n.era}</div>
+        <p>${n.bio}</p>
+        <div class="kicker" style="margin-top:0.85rem">Primary Sources</div>
+        <ul>${n.cites.map(c => `<li>${c}</li>`).join('')}</ul>
+      `;
+      document.getElementById('profile').showModal();
+    }
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('bar').style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    }, { passive: true });
+    window.addEventListener('load', measurePedBands);
+    window.addEventListener('resize', measurePedBands);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePedBands);
+
+    renderFan();
+    setGen(1);
+    setStop(0);
+    renderPedigree();
+  </script>
+</body>
+</html>
