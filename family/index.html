@@ -108,6 +108,29 @@
       transition: border-color 0.15s, color 0.15s;
     }
     .theme-btn:hover { border-color: var(--terracotta-border); color: var(--terracotta); }
+    .nav-actions { display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .lang-toggle {
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      background: var(--card-bg); border-radius: 999px; padding: 2px;
+    }
+    .lang-toggle button {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 0.22rem 0.58rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, color 0.15s; line-height: 1.25;
+    }
+    .lang-toggle button.active { background: var(--terracotta); color: #ffffff; }
+    html[lang="gu"] body,
+    html[lang="gu"] .prose p,
+    html[lang="gu"] .hero-lede,
+    html[lang="gu"] h1,
+    html[lang="gu"] h2,
+    html[lang="gu"] h3,
+    html[lang="gu"] .fan-cap {
+      font-family: var(--font-guj), var(--font-serif);
+    }
+    html[lang="gu"] .hero h1 { line-height: 1.22; letter-spacing: 0; }
+    html[lang="gu"] h2 { line-height: 1.26; }
+    html[lang="gu"] .prose p { line-height: 1.9; font-size: 1.03rem; }
 
     /* Two-Lineage Tab Bar */
     .lineage-bar {
@@ -569,9 +592,15 @@
         <a href="#fg-tree">IV. Tree</a>
         <a href="#fg-gaps">V. Clues</a>
       </div>
-      <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
-        <i class="fa-solid fa-moon" id="theme-icon"></i>
-      </button>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="lang-gu" lang="gu" onclick="setLang('gu')">ગુજરાતી</button>
+        </div>
+        <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+      </div>
     </div>
     <div class="lineage-bar">
       <div class="lineage-inner">
@@ -1153,7 +1182,10 @@
     </form>
   </dialog>
 
+  <script src="i18n-gu.js"></script>
   <script>
+    let currentLang = 'en';
+    function isGu() { return currentLang === 'gu' && typeof window.FAMILY_GU !== 'undefined'; }
     // Theme toggle synced with pratikpa.tel
     const themeBtn = document.getElementById('theme-btn');
     const themeIcon = document.getElementById('theme-icon');
@@ -1184,14 +1216,19 @@
     let fanIdx = 0;
     function renderFan() {
       const p = PLATES[fanIdx];
+      const g = isGu() ? window.FAMILY_GU.PLATES_GU[fanIdx] : null;
       document.getElementById('fan-img').src = p.img;
-      document.getElementById('fan-yr').textContent = p.yr;
+      document.getElementById('fan-yr').textContent = g ? g.yr : p.yr;
       document.getElementById('fan-idx').textContent = `${fanIdx + 1} / ${PLATES.length}`;
-      document.getElementById('fan-cap').textContent = p.cap;
-      document.getElementById('fan-src').textContent = p.src;
+      document.getElementById('fan-cap').textContent = g ? g.cap : p.cap;
+      document.getElementById('fan-src').textContent = g ? g.src : p.src;
     }
     function stepFan(d) { fanIdx = (fanIdx + d + PLATES.length) % PLATES.length; renderFan(); }
-    function openCurrentFanZoom() { const p = PLATES[fanIdx]; openZoom(p.img, p.cap + ' — ' + p.src); }
+    function openCurrentFanZoom() {
+      const p = PLATES[fanIdx];
+      const g = isGu() ? window.FAMILY_GU.PLATES_GU[fanIdx] : null;
+      openZoom(p.img, (g ? g.cap + ' — ' + g.src : p.cap + ' — ' + p.src));
+    }
     function openZoom(src, cap) {
       document.getElementById('lb-img').src = src;
       document.getElementById('lb-cap').textContent = cap;
@@ -1212,7 +1249,7 @@
     let genIdx = 0;
     function setGen(i) {
       genIdx = Math.max(0, Math.min(GENS.length - 1, i));
-      const g = GENS[genIdx];
+      const g = isGu() ? window.FAMILY_GU.GENS_GU[genIdx] : GENS[genIdx];
       document.getElementById('gnum').textContent = g.num;
       document.getElementById('gof').textContent = g.tag;
       document.getElementById('gname').textContent = g.name;
@@ -1233,7 +1270,7 @@
     let stopIdx = 0;
     function setStop(i) {
       stopIdx = (i + STOPS.length) % STOPS.length;
-      const s = STOPS[stopIdx];
+      const s = isGu() ? window.FAMILY_GU.STOPS_GU[stopIdx] : STOPS[stopIdx];
       document.getElementById('stop-era').textContent = s.era;
       document.getElementById('stop-title').textContent = s.title;
       document.getElementById('stop-desc').textContent = s.desc;
@@ -1342,22 +1379,27 @@
     }
     function nodeBtn(id) {
       const n = NMAP[id];
+      const gu = isGu() ? (window.FAMILY_GU.NMAP_GU[id] || {}) : null;
+      const primary = gu ? n.guj : n.name;
+      const secondary = gu ? n.name : n.guj;
+      const role = gu && gu.role ? gu.role : n.role;
       return `<button class="pnode ${n.st === 'mys' ? 'mys' : ''}" onclick="openProfile('${n.id}')">
-        <div class="top"><span>${n.name}</span><span class="dot ${n.st}" style="margin-top:3px"></span></div>
-        <div class="g" lang="gu">${n.guj}</div>
-        <div class="r">${n.role}</div>
+        <div class="top"><span${gu ? ' class="guj" style="color:var(--text);font-weight:600"' : ''}>${primary}</span><span class="dot ${n.st}" style="margin-top:3px"></span></div>
+        <div class="g"${gu ? ' style="font-family:var(--font-sans);font-size:10px;opacity:0.85"' : ' lang="gu"'}>${secondary}</div>
+        <div class="r">${role}</div>
       </button>`;
     }
     function measurePedBands() {
       const stage = document.getElementById('ped-stage');
       const bands = document.getElementById('ped-bands');
-      if (!stage || !bands) return;
+      if (!stage || !bands || stage.offsetParent === null) return;
+      const metaList = isGu() ? window.FAMILY_GU.GEN_META_GU : GEN_META;
       const relTop = el => { let y = 0, c = el; while (c && c !== stage) { y += c.offsetTop; c = c.offsetParent; } return y; };
       const rows = [];
-      for (let d = 1; d <= GEN_META.length; d++) {
+      for (let d = 1; d <= metaList.length; d++) {
         const els = [...stage.querySelectorAll(`.ftree-node[data-depth="${d}"]`)];
         if (!els.length) continue;
-        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: GEN_META[d - 1] });
+        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: metaList[d - 1] });
       }
       bands.innerHTML = rows.map((r, i) => {
         const top = i === 0 ? 0 : Math.max(0, rows[i - 1].maxY + 10);
@@ -1413,14 +1455,22 @@
 
     function openProfile(id) {
       const n = NMAP[id];
-      const lbl = n.st === 'rec' ? '● Record-backed' : n.st === 'mem' ? '◐ Family memory' : '○ Open mystery';
+      const gu = isGu() ? (window.FAMILY_GU.NMAP_GU[id] || {}) : null;
+      const ui = isGu() ? window.FAMILY_GU.ui : null;
+      const lbl = n.st === 'rec' ? (ui ? ui.lblRec : '● Record-backed') : n.st === 'mem' ? (ui ? ui.lblMem : '◐ Family memory') : (ui ? ui.lblMys : '○ Open mystery');
+      const title = gu ? n.guj : n.name;
+      const sub = gu ? n.name : n.guj;
+      const role = gu && gu.role ? gu.role : n.role;
+      const era = gu && gu.era ? gu.era : n.era;
+      const bio = gu && gu.bio ? gu.bio : n.bio;
+      const srcHead = ui ? ui.primarySources : 'Primary Sources';
       document.getElementById('who').innerHTML = `
         <div class="kicker">${lbl}</div>
-        <h3>${n.name}</h3>
-        <div class="guj" style="font-size:1.1rem" lang="gu">${n.guj}</div>
-        <div class="meta-box"><strong>${n.role}</strong> &middot; ${n.era}</div>
-        <p>${n.bio}</p>
-        <div class="kicker" style="margin-top:0.85rem">Primary Sources</div>
+        <h3>${title}</h3>
+        <div class="guj" style="font-size:1.05rem"${gu ? ' style="font-family:var(--font-sans);color:var(--terracotta);font-size:0.95rem"' : ' lang="gu"'}>${sub}</div>
+        <div class="meta-box"><strong>${role}</strong> &middot; ${era}</div>
+        <p>${bio}</p>
+        <div class="kicker" style="margin-top:0.85rem">${srcHead}</div>
         <ul>${n.cites.map(c => `<li>${c}</li>`).join('')}</ul>
       `;
       document.getElementById('profile').showModal();
@@ -1458,8 +1508,10 @@
       document.getElementById('hz-rows').innerHTML = HORIZON.map(h => {
         const left = ((h.s - MIN_Y) / SPAN * 100).toFixed(2);
         const width = Math.max(4, ((h.e - h.s) / SPAN * 100)).toFixed(2);
+        const nm = isGu() && NMAP[h.id] ? NMAP[h.id].guj : h.name;
+        const sp = isGu() && window.FAMILY_GU.NMAP_GU[h.id]?.era ? window.FAMILY_GU.NMAP_GU[h.id].era : h.span;
         return `<button class="hz-row" onclick="openProfile('${h.id}')">
-          <div class="hz-name"><b>${h.name}</b><small>${h.span}</small></div>
+          <div class="hz-name"><b>${nm}</b><small>${sp}</small></div>
           <div class="hz-track">${markers}<span class="hz-bar ${h.cls}" style="left:${left}%;width:${width}%"></span></div>
         </button>`;
       }).join('');
@@ -1535,14 +1587,19 @@
     let fgFanIdx = 0;
     function renderFgFan() {
       const p = FG_PLATES[fgFanIdx];
+      const g = isGu() ? window.FAMILY_GU.FG_PLATES_GU[fgFanIdx] : null;
       document.getElementById('fg-fan-img').src = p.img;
-      document.getElementById('fg-fan-yr').textContent = p.yr;
+      document.getElementById('fg-fan-yr').textContent = g ? g.yr : p.yr;
       document.getElementById('fg-fan-idx').textContent = `${fgFanIdx + 1} / ${FG_PLATES.length}`;
-      document.getElementById('fg-fan-cap').textContent = p.cap;
-      document.getElementById('fg-fan-src').textContent = p.src;
+      document.getElementById('fg-fan-cap').textContent = g ? g.cap : p.cap;
+      document.getElementById('fg-fan-src').textContent = g ? g.src : p.src;
     }
     function stepFgFan(d) { fgFanIdx = (fgFanIdx + d + FG_PLATES.length) % FG_PLATES.length; renderFgFan(); }
-    function openCurrentFgFanZoom() { const p = FG_PLATES[fgFanIdx]; openZoom(p.img, p.cap + ' — ' + p.src); }
+    function openCurrentFgFanZoom() {
+      const p = FG_PLATES[fgFanIdx];
+      const g = isGu() ? window.FAMILY_GU.FG_PLATES_GU[fgFanIdx] : null;
+      openZoom(p.img, (g ? g.cap + ' — ' + g.src : p.cap + ' — ' + p.src));
+    }
 
     const FG_GEN_META = [
       { tag:'GEN I',   sub:'est. 1865–1885 · Fangani' },
@@ -1583,12 +1640,13 @@
       const stage = document.getElementById('fg-ped-stage');
       const bands = document.getElementById('fg-ped-bands');
       if (!stage || !bands || stage.offsetParent === null) return;
+      const metaList = isGu() ? window.FAMILY_GU.FG_GEN_META_GU : FG_GEN_META;
       const relTop = el => { let y = 0, c = el; while (c && c !== stage) { y += c.offsetTop; c = c.offsetParent; } return y; };
       const rows = [];
-      for (let d = 1; d <= FG_GEN_META.length; d++) {
+      for (let d = 1; d <= metaList.length; d++) {
         const els = [...stage.querySelectorAll(`.ftree-node[data-depth="${d}"]`)];
         if (!els.length) continue;
-        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: FG_GEN_META[d - 1] });
+        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: metaList[d - 1] });
       }
       bands.innerHTML = rows.map((r, i) => {
         const top = i === 0 ? 0 : Math.max(0, rows[i - 1].maxY + 10);
@@ -1644,12 +1702,17 @@
       document.getElementById('tab-fangani').setAttribute('aria-selected', String(isFg));
       const brand = document.getElementById('nav-brand-txt');
       if (brand) {
-        brand.innerHTML = isFg ? 'Patel <span>&middot;</span> Fangani' : 'Patel <span>&middot;</span> Davalpura';
+        if (isGu()) {
+          brand.innerHTML = isFg ? window.FAMILY_GU.brandFangani : window.FAMILY_GU.brandDavalpura;
+        } else {
+          brand.innerHTML = isFg ? 'Patel <span>&middot;</span> Fangani' : 'Patel <span>&middot;</span> Davalpura';
+        }
         brand.setAttribute('href', isFg ? '#fg-top' : '#top');
       }
       if (updateHash) {
         const url = new URL(location.href);
         if (isFg) url.searchParams.set('line', 'fangani'); else url.searchParams.delete('line');
+        if (currentLang === 'gu') url.searchParams.set('lang', 'gu'); else url.searchParams.delete('lang');
         history.replaceState(null, '', url.pathname + url.search);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1659,6 +1722,113 @@
       } else {
         requestAnimationFrame(() => { measurePedBands(); centerPedigree(); });
         setTimeout(() => { measurePedBands(); centerPedigree(); }, 220);
+      }
+    }
+
+    // ==================== BILINGUAL EN <-> GUJARATI ENGINE ====================
+    function swapEl(el, guHtml, toGu) {
+      if (!el) return;
+      if (!el.dataset.enHtml) el.dataset.enHtml = el.innerHTML;
+      el.innerHTML = toGu ? guHtml : el.dataset.enHtml;
+    }
+    function setLang(lang, updateUrl = true) {
+      if (lang === 'gu' && typeof window.FAMILY_GU === 'undefined') return;
+      currentLang = lang === 'gu' ? 'gu' : 'en';
+      const toGu = currentLang === 'gu';
+      const G = window.FAMILY_GU;
+      document.documentElement.setAttribute('lang', currentLang);
+      localStorage.setItem('familyLang', currentLang);
+      document.getElementById('lang-en').classList.toggle('active', !toGu);
+      document.getElementById('lang-gu').classList.toggle('active', toGu);
+
+      if (!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
+      document.title = toGu ? G.pageTitle : document.documentElement.dataset.enTitle;
+
+      // Top brand, tabs, lineage note & nav links
+      const brand = document.getElementById('nav-brand-txt');
+      if (brand) {
+        brand.innerHTML = toGu
+          ? (activeLineage === 'fangani' ? G.brandFangani : G.brandDavalpura)
+          : (activeLineage === 'fangani' ? 'Patel <span>&middot;</span> Fangani' : 'Patel <span>&middot;</span> Davalpura');
+      }
+      swapEl(document.getElementById('tab-davalpura'), G.tabs.davalpura, toGu);
+      swapEl(document.getElementById('tab-fangani'), G.tabs.fangani, toGu);
+      swapEl(document.querySelector('.lineage-note'), G.lineageNote, toGu);
+      document.querySelectorAll('#nav-davalpura a').forEach((a, i) => swapEl(a, G.navDavalpura[i], toGu));
+      document.querySelectorAll('#nav-fangani a').forEach((a, i) => swapEl(a, G.navFangani[i], toGu));
+      document.querySelectorAll('footer.site-footer .footer-inner span').forEach((s, i) => swapEl(s, G.footer[i], toGu));
+
+      // Selector-based HTML maps for both chronicles
+      Object.entries(G.davalpuraHtml).forEach(([sel, html]) => swapEl(document.querySelector(sel), html, toGu));
+      Object.entries(G.fanganiHtml).forEach(([sel, html]) => swapEl(document.querySelector(sel), html, toGu));
+
+      // Figcaptions, gap cards, and bibliographies
+      document.querySelectorAll('#pane-davalpura figure.plate figcaption').forEach((fc, i) => {
+        if (G.davalpuraFigcaps[i]) swapEl(fc, G.davalpuraFigcaps[i], toGu);
+      });
+      document.querySelectorAll('#pane-fangani figure.plate figcaption').forEach((fc, i) => {
+        if (G.fanganiFigcaps[i]) swapEl(fc, G.fanganiFigcaps[i], toGu);
+      });
+      document.querySelectorAll('#gaps .gap-card').forEach((card, i) => {
+        if (!G.davalpuraGaps[i]) return;
+        swapEl(card.querySelector('strong'), G.davalpuraGaps[i][0], toGu);
+        swapEl(card.querySelector('p'), G.davalpuraGaps[i][1], toGu);
+        swapEl(card.querySelector('.clue-btn'), G.davalpuraGaps[i][2], toGu);
+      });
+      document.querySelectorAll('#fg-gaps .gap-card').forEach((card, i) => {
+        if (!G.fanganiGaps[i]) return;
+        swapEl(card.querySelector('strong'), G.fanganiGaps[i][0], toGu);
+        swapEl(card.querySelector('p'), G.fanganiGaps[i][1], toGu);
+        swapEl(card.querySelector('.clue-btn'), G.fanganiGaps[i][2], toGu);
+      });
+      document.querySelectorAll('#gaps .sources-box ol li').forEach((li, i) => {
+        if (G.davalpuraSources[i]) swapEl(li, G.davalpuraSources[i], toGu);
+      });
+      document.querySelectorAll('#fg-gaps .sources-box ol li').forEach((li, i) => {
+        if (G.fanganiSources[i]) swapEl(li, G.fanganiSources[i], toGu);
+      });
+
+      // UI controls, hints, tree buttons & dialogs
+      document.querySelectorAll('.fan-meta .hint').forEach(el => swapEl(el, G.ui.zoomHint, toGu));
+      swapEl(document.querySelector('#story .pill-controls button:first-child'), G.ui.prev, toGu);
+      swapEl(document.querySelector('#story .pill-controls button:last-child'), G.ui.next, toGu);
+      swapEl(document.querySelector('#fg-story .pill-controls button:first-child'), G.ui.prev, toGu);
+      swapEl(document.querySelector('#fg-story .pill-controls button:last-child'), G.ui.next, toGu);
+      swapEl(document.querySelector('#journey .pill-controls button:first-child'), G.ui.prev, toGu);
+      swapEl(document.querySelector('#journey .pill-controls button:last-child'), G.ui.next, toGu);
+      swapEl(document.querySelector('#line .gen-slider-row button:first-child'), G.ui.earlier, toGu);
+      swapEl(document.querySelector('#line .gen-slider-row button:last-child'), G.ui.later, toGu);
+      swapEl(document.querySelector('#horizon .hz-axis > span'), G.ui.ancestorAxis, toGu);
+      swapEl(document.getElementById('t-direct'), G.ui.directDv, toGu);
+      swapEl(document.getElementById('t-full'), G.ui.fullDv, toGu);
+      swapEl(document.getElementById('fgt-direct'), G.ui.directFg, toGu);
+      swapEl(document.getElementById('fgt-full'), G.ui.fullFg, toGu);
+
+      swapEl(document.querySelector('#lightbox .dlg-head span'), G.ui.primaryPlate, toGu);
+      swapEl(document.querySelector('#profile .dlg-head span'), G.ui.personEv, toGu);
+      swapEl(document.querySelector('#clue-dlg .dlg-head span'), G.ui.shareClueHead, toGu);
+      document.querySelectorAll('.dlg-close').forEach(b => swapEl(b, G.ui.close, toGu));
+      swapEl(document.querySelector('#clue-dlg .clue-form > p'), G.clueDialog.intro, toGu);
+      const cBtns = document.querySelectorAll('#clue-dlg .clue-actions button');
+      if (cBtns.length >= 3) {
+        swapEl(cBtns[0], G.clueDialog.shareBtn, toGu);
+        swapEl(cBtns[1], G.clueDialog.copyBtn, toGu);
+        swapEl(cBtns[2], G.clueDialog.saveBtn, toGu);
+      }
+
+      // Re-render all dynamic widgets
+      renderFan();
+      setGen(genIdx);
+      renderHorizon();
+      setStop(stopIdx);
+      renderPedigree();
+      renderFgFan();
+      renderFgPedigree();
+
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (toGu) url.searchParams.set('lang', 'gu'); else url.searchParams.delete('lang');
+        history.replaceState(null, '', url.pathname + url.search);
       }
     }
 
@@ -1672,6 +1842,8 @@
     if (initParams.get('line') === 'fangani' || location.hash === '#fangani' || location.hash.startsWith('#fg-')) {
       switchLineage('fangani', false);
     }
+    const initLang = initParams.get('lang') || localStorage.getItem('familyLang') || 'en';
+    if (initLang === 'gu') setLang('gu', false);
   </script>
 </body>
 </html>
