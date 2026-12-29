@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Patel Family Chronicle · Davalpura to Indore</title>
-  <meta name="description" content="Eight generations of the Patel family (14 Gaam Charotar Leuva Patidar) from Davalpura, Petlad Mahal (Baroda State) to Indore—told parent to children from Dadaji's handwritten vanshavali, Baroda State land ledgers, and public filings.">
+  <title>Patel Family Chronicle · Davalpura &amp; Fangani (14 Gaam)</title>
+  <meta name="description" content="Twin 14 Gaam Charotar Leuva Patidar family chronicles—Davalpura (maternal, 8 generations) and Fangani (paternal, 5 generations)—verified from Dadaji's handwritten vanshavali, Baroda State &amp; Gujarat land ledgers (1931–2025), and public filings.">
   <link rel="icon" href="../images/pratik_avatar.jpg">
 
   <!-- Fonts matching pratikpa.tel + Gujarati serif -->
@@ -108,6 +108,37 @@
       transition: border-color 0.15s, color 0.15s;
     }
     .theme-btn:hover { border-color: var(--terracotta-border); color: var(--terracotta); }
+
+    /* Two-Lineage Tab Bar */
+    .lineage-bar {
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+    }
+    .lineage-inner {
+      max-width: 1080px; margin: 0 auto; padding: 0.45rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .lineage-tabs {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 3px; border-radius: 999px;
+    }
+    .ltab {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 0.34rem 0.95rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, color 0.15s;
+      display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap;
+    }
+    .ltab:hover { color: var(--text); }
+    .ltab.active { background: var(--terracotta); color: #ffffff; }
+    .ltab .sub { font-family: var(--font-guj); font-weight: 400; font-size: 0.78rem; opacity: 0.88; }
+    .lineage-note {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 680px) { .lineage-note { display: none; } }
+    .lineage-pane[hidden], .nav-links[hidden] { display: none !important; }
 
     /* Containers & Typography */
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
@@ -518,8 +549,8 @@
   <!-- Top Nav -->
   <nav class="top-nav">
     <div class="nav-inner">
-      <a href="#top" class="nav-brand">Patel <span>&middot;</span> Davalpura</a>
-      <div class="nav-links">
+      <a href="#top" class="nav-brand" id="nav-brand-txt">Patel <span>&middot;</span> Davalpura</a>
+      <div class="nav-links" id="nav-davalpura">
         <a href="#ink">I. Register</a>
         <a href="#line">Generations</a>
         <a href="#horizon">Horizon</a>
@@ -530,12 +561,35 @@
         <a href="#tree">VI. Tree</a>
         <a href="#gaps">VII. Clues</a>
       </div>
+      <div class="nav-links" id="nav-fangani" hidden>
+        <a href="#fg-story">Plates</a>
+        <a href="#fg-village">I. Fangani</a>
+        <a href="#fg-land">II. 1951–62</a>
+        <a href="#fg-brothers">III. Brothers</a>
+        <a href="#fg-tree">IV. Tree</a>
+        <a href="#fg-gaps">V. Clues</a>
+      </div>
       <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
       </button>
     </div>
+    <div class="lineage-bar">
+      <div class="lineage-inner">
+        <div class="lineage-tabs" role="tablist" aria-label="Family Lineage">
+          <button id="tab-davalpura" class="ltab active" role="tab" aria-selected="true" onclick="switchLineage('davalpura')">
+            Davalpura &middot; Maternal <span class="sub" lang="gu">દાવલપુરા</span>
+          </button>
+          <button id="tab-fangani" class="ltab" role="tab" aria-selected="false" onclick="switchLineage('fangani')">
+            Fangani &middot; Paternal <span class="sub" lang="gu">ફાગણી</span>
+          </button>
+        </div>
+        <span class="lineage-note">BOTH LINES &middot; 14 GAAM CHAROTAR, PETLAD TALUKA</span>
+      </div>
+    </div>
   </nav>
 
+  <!-- ==================== TAB 1: DAVALPURA (MATERNAL) ==================== -->
+  <div id="pane-davalpura" class="lineage-pane">
   <!-- Hero -->
   <header id="top" class="hero">
     <div class="wrap">
@@ -844,10 +898,189 @@
       </div>
     </section>
   </main>
+  </div><!-- /#pane-davalpura -->
+
+  <!-- ==================== TAB 2: FANGANI (PATERNAL) ==================== -->
+  <div id="pane-fangani" class="lineage-pane" hidden>
+    <header id="fg-top" class="hero">
+      <div class="wrap">
+        <div class="kicker">Paternal Chronicle &middot; 14 Gaam Charotar &middot; Fangani, Petlad, Gujarat</div>
+        <h1>Five generations<br>from the fields<br><em>of Fangani</em></h1>
+        <p class="guj hero-guj" lang="gu">બોઘાભાઈથી આગળ · ફાગણી (૧૪ ગામ), પેટલાદ</p>
+        <p class="hero-lede">
+          Two kilometres on the other side of Petlad sits <strong>Fangani (<span class="guj" lang="gu">ફાગણી</span>)</strong>—a sister village of Davalpura inside the exact same <strong>14 Gaam (Chaud Gaam)</strong> Charotar Leuva Patidar circle. Original <strong>1951–2023</strong> land ledgers trace <strong>Jitendra Chaturbhai Patel</strong>'s paternal line back through <strong>Chaturbhai &amp; Kashiben</strong>, his brothers <strong>Ambalalbhai</strong> and <strong>Ishwarbhai</strong>, and great-grandfather <strong>Dhoribhai Boghabhai Patel</strong> to <strong>Boghabhai Patel</strong> of Baroda State's Petlad Mahal.
+        </p>
+        <div class="legend">
+          <span class="legend-item"><span class="dot rec"></span> Record-backed (1951–2023 AnyRoR)</span>
+          <span class="legend-item"><span class="dot mem"></span> Family memory</span>
+          <span class="legend-item"><span class="dot mys"></span> Open mystery</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Fangani Archival Plates Carousel -->
+      <section id="fg-story" class="block">
+        <div class="fan-head">
+          <div>
+            <div class="kicker">Primary Evidence Archive &middot; Fangani (ફાગણી - 018)</div>
+            <h2>The five plates behind Fangani</h2>
+          </div>
+          <div class="pill-controls">
+            <button class="pill-btn" onclick="stepFgFan(-1)">&larr; Prev</button>
+            <span id="fg-fan-idx" class="mono" style="font-size:0.78rem;color:var(--text-muted);padding:0 0.25rem">1 / 5</span>
+            <button class="pill-btn" onclick="stepFgFan(1)">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="card fan-box" onclick="openCurrentFgFanZoom()">
+          <img id="fg-fan-img" src="plates/fangani_1951_s43.jpg" alt="Fangani archival plate">
+          <div class="fan-meta">
+            <span id="fg-fan-yr" class="yr">1951 – 1955 (Samvat 2008)</span>
+            <span class="hint">Click image to inspect full-size</span>
+          </div>
+          <p id="fg-fan-cap" class="fan-cap"></p>
+          <p id="fg-fan-src" class="fan-src"></p>
+        </div>
+      </section>
+
+      <!-- Chapter I: Fangani Village -->
+      <section id="fg-village" class="block">
+        <div class="two-col">
+          <div class="prose">
+            <div class="kicker">Chapter I &middot; Fangani, Petlad Mahal</div>
+            <h2>Two villages, one circle</h2>
+            <p class="guj guj-sub" lang="gu">ફાગણી અને દાવલપુરા · એક જ ૧૪ ગામ</p>
+            <p><strong>Fangani</strong> (spelled <em>Fagani</em> or <em>Fagni</em> in revenue ledgers) lies two to four kilometres from Petlad town in Anand district's fertile Charotar plain—home to roughly <strong>758 households</strong>, 3,592 residents, and a <strong>93.1% literacy rate</strong>. Like Davalpura, Fangani belonged to the <strong>Princely State of Baroda</strong>'s Petlad Mahal before 1949 and sits inside the exact same <strong>14 Gaam (Chaud Gaam)</strong> Leuva Patidar marriage and civic circle.</p>
+            <p>Education took root early in Fangani: <strong>Fagni Primary School opened in 1904</strong>—two full years before Maharaja Sayajirao Gaekwad III enacted Baroda State's 1906 Compulsory Education Act—and <strong>C.M. Patel High School</strong> followed in <strong>1966</strong>. Long before the modern village consolidation of ~1968 merged smaller survey strips into numbered blocks, our paternal ancestors—<strong>Boghabhai Patel</strong> and his son <strong>Dhoribhai Boghabhai Patel</strong>—farmed paddy and tobacco here.</p>
+            <p>Because Fangani converted old Baroda State survey numbers into new block numbers in 1968, tracing the line meant reading <em>two</em> layers of records: modern Block <strong>109</strong> (Khata <strong>6</strong>) back through scanned 1989–1996 <em>Hak Patrak</em> pages, and then stepping further back into the village's original <strong>1951–1963 Old Scanned VF-7/12</strong> books—where <strong>Old Survey 43</strong> already shows <strong>Patidar Ambalal Dhoribhai</strong> as full owner in 1951–52 under pre-1951 Baroda State <strong>Entry 66 / 33</strong>.</p>
+          </div>
+          <div class="plates-stack col-plates">
+            <figure class="plate" onclick="openZoom('plates/fangani_1951_s43.jpg','1951–1955 (Samvat 2008) Old Scanned VF-7/12 for Fangani Old Survey 43 (later Block 66): Patidar Ambalal Dhoribhai already holds 0-34 gunthas of paddy land outright under pre-1951 Baroda State Entry 66 / 33.')">
+              <img src="plates/fangani_1951_s43.jpg" alt="1951-55 Fangani Old Survey 43" loading="lazy">
+              <figcaption><strong>Old Survey 43 (1951–55 · later Block 66):</strong> Earliest verified Fangani ledger—<em>Patidar Ambalal Dhoribhai</em> already owns this paddy field outright, citing pre-1951 Baroda State <strong>Entry 66 / 33</strong>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter II: 1951–1962 From Tenant to Owner -->
+      <section id="fg-land" class="block">
+        <div class="two-col flip">
+          <div class="prose">
+            <div class="kicker">Chapter II &middot; 1951–1962</div>
+            <h2>From tiller to owner</h2>
+            <p class="guj guj-sub" lang="gu">ગણોતિયાથી માલિક · મટકાવાળું અને સરસરી</p>
+            <p>Alongside the family's own paddy plot on Old Survey 43, Fangani's sepia <strong>1951–1954 (<em>Samvat 2008</em>)</strong> register for <strong>Old Survey 8</strong>—a 1-acre, 23-guntha field named <strong><em>Matkawalu</em> (<span class="guj" lang="gu">મટકાવાળું</span>)</strong>, later <strong>Block 17</strong>—captures a turning point in modern Gujarat's agrarian history.</p>
+            <p>In 1951–52, <em>Matkawalu</em> was still titled to absentee landlords residing in Petlad town (<em>Dinkarray Mansukhray &amp; Phulchand Hemchand</em>). In the cultivator column right below, <strong>Patidar Ambalal Dhoribhai</strong> appears as the protected tenant (<em>Ganotiya</em>, Entry 687), planting tobacco and bajri year after year. Then came Gujarat's historic land-to-the-tiller reforms under the Bombay Tenancy Act.</p>
+            <p>On the very next register (<strong>1960–1963</strong>), a bold ink stroke crosses out the absentee landlords under <strong>Entry 1127</strong> and writes <strong>Ambalal Dhoribhai</strong> directly into the owner box. In 1960–61 he paid crop rent (<em>Reet 3</em>); by <strong>1962–63</strong> the column reads simply <strong><em>Jate</em> (<span class="guj" lang="gu">જાતે</span>, <em>Reet 1</em>)—self-owner</strong>. During the same years, the family acquired <strong>Old Survey 78/1</strong> (Entry 122), which village consolidation in ~1968 combined with Surveys 76/1 and 77/6 into the 1.05-hectare tobacco field <strong>Block 109 (<em>Sarasari</em>)</strong>.</p>
+          </div>
+          <div class="plates-stack col-plates">
+            <figure class="plate" onclick="openZoom('plates/fangani_1951_s8.jpg','1951–1954 (Samvat 2008) Old Survey 8 (Matkawalu, later Block 17): Absentee Petlad landlords hold title while Patidar Ambalal Dhoribhai cultivates tobacco and bajri as protected tenant (Entry 687).')">
+              <img src="plates/fangani_1951_s8.jpg" alt="1951-54 Fangani Old Survey 8" loading="lazy">
+              <figcaption><strong>Old Survey 8 (1951–54 · <em>Matkawalu</em>):</strong> Absentee Petlad landlords hold title while <em>Patidar Ambalal Dhoribhai</em> farms tobacco &amp; bajri as protected tenant (Entry 687).</figcaption>
+            </figure>
+            <figure class="plate" onclick="openZoom('plates/fangani_1960_s8.jpg','1960–1963 Old Survey 8 (Matkawalu): Under Entry 1127 (Tenancy Act), the absentee landlords are crossed out and Ambalal Dhoribhai transitions from rent-paying tenant (1960–61) to full self-owner (1962–63).')">
+              <img src="plates/fangani_1960_s8.jpg" alt="1960-63 Fangani Old Survey 8 Tenancy Act" loading="lazy">
+              <figcaption><strong>Old Survey 8 (1960–63 · Entry 1127):</strong> The absentee landlords are crossed out—by 1962–63, Ambalal Dhoribhai is recorded as full self-owner (<em>Jate</em>).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="milestones">
+          <div class="ms-card"><div class="yr">1904</div><div class="t">Fagni Primary School</div><p>Opened two years before Baroda State's 1906 Compulsory Education Act.</p></div>
+          <div class="ms-card"><div class="yr">Pre-1951</div><div class="t">Old Survey 43</div><p>Already held outright by Ambalal Dhoribhai under Baroda State Entry 66 / 33.</p></div>
+          <div class="ms-card"><div class="yr">1951–1962</div><div class="t">Tiller to Owner</div><p>Protected tenant on <em>Matkawalu</em> (1951) &rarr; full self-owner under Tenancy Act (1962).</p></div>
+          <div class="ms-card"><div class="yr">1989–1995</div><div class="t">Three Brothers</div><p>Entries 460, 734 &amp; 854 confirm Ishwarbhai, Ambalalbhai &amp; Chaturbhai Dhoribhai.</p></div>
+          <div class="ms-card"><div class="yr">2023</div><div class="t">Khata 6 Today</div><p>Block 109 (<em>Sarasari</em>) held under Hareshbhai, Jitubhai/Jitendra, &amp; Kiritbhai's heirs.</p></div>
+        </div>
+      </section>
+
+      <!-- Chapter III: Three Brothers & The 1995 Ledger -->
+      <section id="fg-brothers" class="block">
+        <blockquote class="pullquote" style="margin-top:0">
+          <div class="guj" lang="gu">વડીલોપાર્જીત મિલ્કતના ભાગદાર તરીકે હાલ મૈયત ગુજ. પટેલ ચતુરભાઈ ધોરીભાઈ</div>
+          <cite>"As co-sharers of ancestral inherited property, the heirs of late Patel Chaturbhai Dhoribhai…" — Fangani VF-6 Entry 854, 31 January 1995</cite>
+        </blockquote>
+
+        <div class="two-col">
+          <div class="prose">
+            <div class="kicker">Chapter III &middot; 1989–2023</div>
+            <h2>The three sons of Dhoribhai</h2>
+            <p class="guj guj-sub" lang="gu">ધોરીભાઈ બોઘાભાઈના ત્રણ પુત્રો</p>
+            <p>Between 1989 and 1995, three handwritten entries in Fangani's <em>Hak Patrak</em> unlocked the full family of <strong>Dhoribhai Boghabhai Patel</strong>—proving three brothers across six village blocks (<strong>17, 66, 109, 429, 452, and 637</strong>):</p>
+            <p><strong>Chaturbhai Dhoribhai Patel</strong> (passed away before <strong>31 January 1995</strong>) and his wife <strong>Kashiben</strong> (passed away <strong>18 February 2018</strong>, Entry 3234). When Block 109 was formally recognized as joint ancestral property in <strong>Entry 854 (31 Jan 1995)</strong>, the Fangani Talati recorded Kashiben alongside all <strong>five children</strong> in order: <strong>Indiraben</strong> (m. <strong>Ishwarbhai Patel</strong>), <strong>Hareshbhai</strong>, <strong>Kokilaben</strong> (m. <strong>Shantilal Patel</strong>), <strong>Kiritbhai</strong> (who passed away <strong>3 August 1999</strong>, Entry 3227, survived by widow <strong>Dakshaben</strong> and son <strong>Hemil</strong>), and youngest son <strong>Jitubhai / Jitendra Chaturbhai Patel</strong>.</p>
+            <p><strong>Ambalalbhai Dhoribhai Patel</strong> (passed away <strong>27 June 1992</strong>, Entry 734)—the managing elder brother already farming Old Surveys 43 and 8 in 1951–52—left four children's branches: <strong>Kamuben</strong>, <strong>Bhupendrabhai</strong> (d. 23 Feb 1996, Entry 908; m. <strong>Kusumben</strong> &rarr; Minaben, Nayanaben, Bharatbhai, Shaileshbhai), <strong>Kusumben</strong>, and <strong>Kashibhai</strong> (widow <strong>Vimalaben</strong>, d. 31 Mar 2016, Entry 2823). A third brother, <strong>Ishwarbhai Dhoribhai Patel</strong>, appears alongside Ambalalbhai across all six family blocks in <strong>Entry 460 (17 June 1989)</strong>.</p>
+            <p>When <strong>Jitendra Chaturbhai Patel</strong> of Fangani married <strong>Amita Purushottam Patel</strong> of Davalpura, two sister <strong>14 Gaam</strong> villages just minutes apart on either side of Petlad joined into one family—carrying both lines forward through <strong>Snehal &amp; Vikas Reddy</strong> and <strong>Pratik Patel</strong>.</p>
+          </div>
+          <div class="plates-stack col-plates">
+            <figure class="plate" onclick="openZoom('plates/fangani_1989_460.jpg','Entry 460 (17 June 1989): Names brothers Ishwarbhai Dhoribhai Patel and Ambalalbhai Dhoribhai Patel together across six Fangani blocks (429, 452, 637, 109, 66, 17).')">
+              <img src="plates/fangani_1989_460.jpg" alt="1989 Fangani VF-6 Entry 460" loading="lazy">
+              <figcaption><strong>Entry 460 (17 Jun 1989):</strong> Proves brothers <em>Ishwarbhai Dhoribhai</em> &amp; <em>Ambalalbhai Dhoribhai</em> across six Fangani blocks (17, 66, 109, 429, 452, 637).</figcaption>
+            </figure>
+            <figure class="plate" onclick="openZoom('plates/fangani_1995_854.jpg','Entry 854 (31 January 1995): Recognizes Block 109 as ancestral joint property (vadiloparjit milkat), naming late Chaturbhai Dhoribhai Patel, widow Kashiben, and all 5 children (Indiraben, Hareshbhai, Kokilaben, Kiritbhai, Jitubhai).')">
+              <img src="plates/fangani_1995_854.jpg" alt="1995 Fangani VF-6 Entry 854" loading="lazy">
+              <figcaption><strong>Entry 854 (31 Jan 1995):</strong> Names late <em>Chaturbhai Dhoribhai</em>, widow <em>Kashiben</em>, and all five children as co-sharers of ancestral Block 109.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter IV: Interactive Fangani Pedigree Tree -->
+      <section id="fg-tree" class="block">
+        <div class="tree-head">
+          <div>
+            <div class="kicker">Chapter IV &middot; Interactive Pedigree</div>
+            <h2>The Fangani tree</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0">Five generations from Boghabhai Patel of Fangani to today. Click any person to inspect primary sources.</p>
+          </div>
+          <div class="tree-controls">
+            <button id="fgt-direct" class="pill-btn active" onclick="setFgTreeMode('direct')">Chaturbhai &amp; Kashiben</button>
+            <button id="fgt-full" class="pill-btn" onclick="setFgTreeMode('full')">Full Fangani Tree</button>
+            <div class="zoom-group">
+              <button onclick="setFgTreeZoom(-0.1)" title="Zoom out">&minus;</button>
+              <button id="fgtz-lbl" class="zval" onclick="setFgTreeZoom(0,true)" title="Reset zoom">100%</button>
+              <button onclick="setFgTreeZoom(0.1)" title="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="fg-pedigree" class="card ftree-wrap"></div>
+      </section>
+
+      <!-- Chapter V: Fangani Open Mysteries & Bibliography -->
+      <section id="fg-gaps" class="block">
+        <div class="fan-head" style="margin-bottom:0.5rem">
+          <div>
+            <div class="kicker">Chapter V &middot; Open Mysteries &amp; Sources</div>
+            <h2>Next clues in Fangani</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0">Fangani's pre-1968 <em>Hak Patrak</em> books sit at the Petlad Mamlatdar Record Room—just two kilometres from the village.</p>
+          </div>
+          <button class="pill-btn active" onclick="openClueModal('Fangani pre-1951 Baroda State / Boghabhai’s father')">+ Share a Fangani clue</button>
+        </div>
+        <div class="gaps-grid">
+          <div class="gap-card"><div><strong>Boghabhai's father &amp; pre-1951 Entry 66 / 33</strong><p>Old Survey 43 (Block 66) cites pre-1951 Baroda State Entry 66 / 33—inspecting that offline page at Petlad Mamlatdar can prove Dhoribhai Boghabhai and Boghabhai's father.</p></div><button class="clue-btn" onclick="openClueModal('Fangani pre-1951 Baroda State / Boghabhai’s father')">I have a clue &rarr;</button></div>
+          <div class="gap-card"><div><strong>Chaturbhai's exact death year (&lt;1995)</strong><p>Entry 854 (31 Jan 1995) records him as already deceased—confirm exact year &amp; date via Fangani elders or Gram Panchayat register.</p></div><button class="clue-btn" onclick="openClueModal('Chaturbhai Dhoribhai’s death year & Kashiben’s piyar')">I have a clue &rarr;</button></div>
+          <div class="gap-card"><div><strong>Kashiben &amp; Dhoribhai's wife's piyar</strong><p>Which 14 Gaam villages were grandmother Kashiben and great-grandmother (Dhoribhai's wife) originally from?</p></div><button class="clue-btn" onclick="openClueModal('Chaturbhai Dhoribhai’s death year & Kashiben’s piyar')">I have a clue &rarr;</button></div>
+          <div class="gap-card"><div><strong>Ishwarbhai Dhoribhai &amp; old Fangani photos</strong><p>Trace Ishwarbhai Dhoribhai's branch (Blocks 429, 452, 637) and gather portraits of Chaturbhai, Kashiben, and Dhoribhai.</p></div><button class="clue-btn" onclick="openClueModal('Ishwarbhai Dhoribhai branch & old Fangani photos')">I have a photo &rarr;</button></div>
+        </div>
+
+        <div class="card sources-box">
+          <h3>Where the Fangani record comes from</h3>
+          <ol>
+            <li><strong>Gujarat Revenue Department (AnyRoR), Fangani (ફાગણી - 018, Petlad, Anand) — Old Scanned VF-7/12</strong>: 1951–55 (<em>Samvat 2008</em>) Old Survey 43 (later Block 66, citing pre-1951 Entry 66 / 33); 1951–54 &amp; 1960–63 Old Survey 8 (<em>Matkawalu</em>, later Block 17, Entries 687 &amp; 1127); 1960–80 Old Survey 78/1 (Entry 122); and 1980–84 Block 109 (<em>Sarasari</em>).</li>
+            <li><strong>Gujarat AnyRoR — Fangani Scanned Handwritten VF-6 <em>Hak Patrak</em></strong>: Entries <strong>460</strong> (17 Jun 1989, Ishwarbhai &amp; Ambalalbhai Dhoribhai across 6 blocks), <strong>734 &amp; 735</strong> (7 Jul 1993, Ambalal Dhoribhai d. 27 Jun 1992), <strong>854</strong> (31 Jan 1995, Chaturbhai Dhoribhai's widow Kashiben &amp; 5 children on ancestral Block 109), and <strong>908</strong> (1 Mar 1996, Bhupendrabhai Ambalal d. 23 Feb 1996).</li>
+            <li><strong>Gujarat AnyRoR — Fangani Digital VF-6 (Khata 6 / Block 109)</strong>: Entries <strong>2823</strong> (2020, Vimalaben Kashibhai d. 31 Mar 2016), <strong>3227</strong> (8 Feb 2023, Kiritbhai Chaturbhai d. 3 Aug 1999; heirs Dakshaben &amp; Hemil), <strong>3231</strong> (10 Feb 2023, Indiraben m. Ishwarbhai &amp; Kokilaben m. Shantilal), <strong>3234</strong> (14 Feb 2023, Kashiben Chaturbhai d. 18 Feb 2018), and <strong>3257</strong> (20 Mar 2023, release to Hareshbhai &amp; Jitubhai Chaturbhai).</li>
+            <li><strong>Fangani Village &amp; 14 Gaam Institutional Records</strong>: 2011 Census of India (3,592 pop., 758 households, 93.06% literacy); UDISE registry confirming <strong>Fagni Primary School (est. 1904)</strong> &amp; <strong>C.M. Patel High School (est. 1966)</strong>; <code>14gaam.com</code> Internet Archive snapshots (2006–2026).</li>
+            <li><strong>Family testimony</strong> — December 2026 intake confirming Boghabhai &rarr; Dhoribhai &rarr; Chaturbhai &rarr; Jitendra Patel of Fangani. Living relatives appear by name only, with personal IDs, exact ages, and addresses omitted.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div><!-- /#pane-fangani -->
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>PATEL FAMILY ARCHIVE &middot; DAVALPURA &rarr; INDORE</span>
+      <span>PATEL FAMILY ARCHIVE &middot; DAVALPURA &amp; FANGANI (14 GAAM)</span>
       <span>UNLISTED FAMILY EDITION</span>
     </div>
   </footer>
@@ -888,6 +1121,9 @@
           <option>Sojitra origin (Sojitria branch) &amp; pre-1931 Baroda State records</option>
           <option>Handwriting spelling confirmations (Dadaji’s chart)</option>
           <option>Old family photographs or wedding cards (kankotris)</option>
+          <option>Fangani pre-1951 Baroda State / Boghabhai’s father</option>
+          <option>Chaturbhai Dhoribhai’s death year &amp; Kashiben’s piyar</option>
+          <option>Ishwarbhai Dhoribhai branch &amp; old Fangani photos</option>
           <option>General family clue / photo / another branch</option>
         </select>
       </label>
@@ -1048,7 +1284,20 @@
       mm:{ id:'mm', name:'Mehul & Monali Patel', guj:'મેહુલ અને મોનાલી પટેલ', role:'Children of Harshadbhai', st:'rec', era:'Living', bio:'Children of Harshadbhai & Manjulaben Patel.', cites:['VF-6 Entries 4095, 4134; Dadaji’s Vanshavali.'] },
       ht:{ id:'ht', name:'Hetbhai Patel', guj:'હેતભાઈ ગીરીશભાઈ પટેલ', role:'Son of Girishbhai', st:'rec', era:'Living', bio:'Son of Girishbhai & Vanitaben Patel (Jethabhai branch).', cites:['Dadaji’s Handwritten Vanshavali (A2).'] },
       st_k:{ id:'st_k', name:'Satishbhai & Kalpanaben (+ 3 sisters)', guj:'સતીષભાઈ, કલ્પનાબેન, દક્ષાબેન, હર્ષાબેન, સુષાબેન', role:'Children of Bhailalbhai', st:'rec', era:'Living', bio:'Son Satishbhai (m. Kalpanaben) and daughters Dakshaben, Harshaben, and Sushaben (VF-6 Entries 2391 & 2398, Jan 1987).', cites:['VF-6 Entries 2391, 2398, 2813; Dadaji’s Vanshavali.'] },
-      an:{ id:'an', name:'Dilipbhai, Jaiminiben & Anandbhai', guj:'દિલીપભાઈ, જૈમીનીબેન, આનંદભાઈ', role:'Children of Gordhanbhai', st:'rec', era:'Living', bio:'Dilipbhai & Jaiminiben (m. Pravinbhai → Payal & Kumar) verified in 2016 VF-6 Entry 3335; Anandbhai (m. Nehaben) listed on Dadaji’s chart (confirm with elders whether Anandbhai is Dilipbhai’s alias or brother).', cites:['VF-6 Entries 2919, 3335, 3536, 3677; Dadaji’s Vanshavali.'] }
+      an:{ id:'an', name:'Dilipbhai, Jaiminiben & Anandbhai', guj:'દિલીપભાઈ, જૈમીનીબેન, આનંદભાઈ', role:'Children of Gordhanbhai', st:'rec', era:'Living', bio:'Dilipbhai & Jaiminiben (m. Pravinbhai → Payal & Kumar) verified in 2016 VF-6 Entry 3335; Anandbhai (m. Nehaben) listed on Dadaji’s chart (confirm with elders whether Anandbhai is Dilipbhai’s alias or brother).', cites:['VF-6 Entries 2919, 3335, 3536, 3677; Dadaji’s Vanshavali.'] },
+      // Fangani (Paternal) Nodes
+      fg_bg:{ id:'fg_bg', name:'Boghabhai Patel', guj:'બોઘાભાઈ પટેલ', role:'Gen I Root · Fangani', st:'mem', era:'Est. 1865–1885 · Baroda State', bio:'Earliest known paternal patriarch from Fangani (14 Gaam, Petlad Mahal, Baroda State); father of Dhoribhai Boghabhai Patel. Target for statutory corroboration via Fangani Old Survey 43 (pre-1951 Baroda State Entry 66 / 33) at Petlad Mamlatdar Record Room.', cites:['Family testimony (Dec 2026); pre-1951 Fangani Old Survey 43 Entry 66 / 33 lead.'] },
+      fg_dh:{ id:'fg_dh', name:'Dhoribhai Boghabhai', guj:'ધોરીભાઈ બોઘાભાઈ પટેલ', role:'Father of 3 Sons', st:'rec', era:'Est. 1890–1910 · Fangani', bio:'Patidar patriarch of Fangani (14 Gaam, Petlad); father of Chaturbhai, Ambalalbhai (already cultivating Old Surveys 43 & 8 by 1951–52), and Ishwarbhai Dhoribhai Patel.', cites:['Fangani VF-6 Entries 460 (1989), 734 (1993), 854 (1995), 3227–3234 (2023); 1951–63 Old Surveys 43 & 8; Family testimony.'] },
+      fg_ch:{ id:'fg_ch', name:'Chaturbhai Dhoribhai', guj:'ચતુરભાઈ ધોરીભાઈ પટેલ', role:'Father of 5 Children', st:'rec', era:'Deceased before 31 Jan 1995', bio:'Son of Dhoribhai Boghabhai Patel of Fangani (Khata 6, Block 109). Already deceased before 31 Jan 1995 (handwritten Entry 854); married Kashiben (d. 18 Feb 2018); father of Indiraben, Hareshbhai, Kokilaben, Kiritbhai (d. 3 Aug 1999), and Jitubhai/Jitendra.', cites:['Fangani VF-6 Entries 854 (31 Jan 1995), 3227, 3231, 3234 (2023).'] },
+      fg_ks:{ id:'fg_ks', name:'Kashiben Patel', guj:'કાશીબેન ચતુરભાઈ પટેલ', role:'Mother of 5 Children', st:'rec', era:'d. 18 February 2018', bio:'Wife of Chaturbhai Dhoribhai Patel; passed away 18 Feb 2018 (Fangani VF-6 Entry 3234). Mother of Indiraben, Hareshbhai, Kokilaben, Kiritbhai, and Jitubhai/Jitendra. Natal village (piyar) open.', cites:['Fangani VF-6 Entries 854 (1995), 3227 & 3234 (2023).'] },
+      fg_am:{ id:'fg_am', name:'Ambalalbhai Dhoribhai', guj:'અંબાલાલ ધોરીભાઈ પટેલ', role:'4 Children · 1951 Cultivator', st:'rec', era:'Adult 1951 · d. 27 Jun 1992', bio:'Brother of Chaturbhai & Ishwarbhai. Already owned Old Survey 43 outright by 1951–52 (pre-1951 Entry 66/33) and transitioned from protected tenant to full owner on Old Survey 8 (Matkawalu) in 1961–62 (Entry 1127). Passed away 27 Jun 1992 (Entry 734); children Kamuben, Bhupendrabhai (d. 23 Feb 1996), Kusumben, and Kashibhai.', cites:['Fangani 1951–63 Old Surveys 43 & 8; VF-6 Entries 460 (1989), 734–735 (1993), 908 (1996), 2823 (2020).'] },
+      fg_is:{ id:'fg_is', name:'Ishwarbhai Dhoribhai', guj:'ઇશ્વરભાઈ ધોરીભાઈ પટેલ', role:'Brother of Chaturbhai', st:'rec', era:'Alive 17 Jun 1989 · Fangani', bio:'Brother of Chaturbhai & Ambalalbhai Dhoribhai Patel; co-holder of six Fangani blocks (17, 66, 109, 429, 452, 637) in Entry 460 (17 Jun 1989).', cites:['Fangani VF-6 Entry 460 (17 Jun 1989).'] },
+      fg_amk:{ id:'fg_amk', name:'Bhupendrabhai, Kashibhai (+ 2 sisters)', guj:'ભુપેન્દ્રભાઈ, કશીભાઈ, કમુબેન, કુસુમબેન', role:'Children of Ambalalbhai', st:'rec', era:'Fangani', bio:'Children of Ambalalbhai Dhoribhai Patel (Entry 734, 1993): Bhupendrabhai (d. 23 Feb 1996, Entry 908; m. Kusumben → Minaben, Nayanaben, Bharatbhai, Shaileshbhai), Kashibhai (widow Vimalaben d. 31 Mar 2016, Entry 2823), Kamuben, and Kusumben.', cites:['Fangani VF-6 Entries 734, 735, 908, 2823, 3257.'] },
+      fg_in:{ id:'fg_in', name:'Indiraben & Ishwarbhai', guj:'ઈન્દીરાબેન અને ઈશ્વરભાઈ પટેલ', role:'Daughter of Chaturbhai', st:'rec', era:'Living', bio:'Daughter of Chaturbhai Dhoribhai Patel & Kashiben; married to Ishwarbhai Patel (Fangani VF-6 Entry 3231, 10 Feb 2023).', cites:['Fangani VF-6 Entries 854 (1995), 3227 & 3231 (2023).'] },
+      fg_hr:{ id:'fg_hr', name:'Hareshbhai Chaturbhai', guj:'હરેશભાઈ ચતુરભાઈ પટેલ', role:'Son of Chaturbhai', st:'rec', era:'Living · Fangani Khata 6', bio:'Son of Chaturbhai Dhoribhai Patel & Kashiben; co-holder of ancestral Khata 6 / Block 109 in Fangani.', cites:['Fangani VF-6 Entries 854 (1995), 3227, 3234, 3257 (2023).'] },
+      fg_kk:{ id:'fg_kk', name:'Kokilaben & Shantilal', guj:'કોકીલાબેન અને શાંતીલાલ પટેલ', role:'Daughter of Chaturbhai', st:'rec', era:'Living', bio:'Daughter of Chaturbhai Dhoribhai Patel & Kashiben; married to Shantilal Patel (Fangani VF-6 Entry 3231, 10 Feb 2023).', cites:['Fangani VF-6 Entries 854 (1995), 3227 & 3231 (2023).'] },
+      fg_kr:{ id:'fg_kr', name:'Kiritbhai & Dakshaben', guj:'કિરીટભાઈ અને દક્ષાબેન પટેલ', role:'Son of Chaturbhai', st:'rec', era:'Kiritbhai d. 3 Aug 1999', bio:'Son of Chaturbhai Dhoribhai Patel & Kashiben; passed away 3 August 1999 (Entry 3227); survived by widow Dakshaben and son Hemil Kiritbhai Patel.', cites:['Fangani VF-6 Entries 854 (1995) & 3227 (8 Feb 2023).'] },
+      fg_hm:{ id:'fg_hm', name:'Hemil Kiritbhai Patel', guj:'હેમિલ કિરીટભાઈ પટેલ', role:'Son of Kiritbhai & Dakshaben', st:'rec', era:'Living · Fangani Khata 6', bio:'Son of late Kiritbhai Chaturbhai Patel & Dakshaben; co-holder on Fangani Khata 6 (Entry 3227, Feb 2023).', cites:['Fangani VF-6 Entry 3227 (8 Feb 2023).'] }
     };
 
     const GEN_META = [
@@ -1274,6 +1523,155 @@
     renderHorizon();
     setStop(0);
     renderPedigree();
+
+    // ==================== FANGANI (PATERNAL) INTERACTIVE MODULES ====================
+    const FG_PLATES = [
+      { yr:'1951 – 1955 (Samvat 2008)', img:'plates/fangani_1951_s43.jpg', cap:'Old Survey 43 (later Block 66) — Earliest verified Fangani ledger showing Patidar Ambalal Dhoribhai already owning 0-34 gunthas of paddy land outright under pre-1951 Baroda State Entry 66 / 33.', src:'Fangani Old Scanned VF-7/12 · Petlad Taluka, Anand' },
+      { yr:'1951 – 1954 (Samvat 2008)', img:'plates/fangani_1951_s8.jpg', cap:'Old Survey 8 (Matkawalu, later Block 17) — Absentee Petlad landlords hold title while Patidar Ambalal Dhoribhai farms tobacco and bajri as protected tenant (Ganotiya, Entry 687).', src:'Fangani Old Scanned VF-7/12 · Petlad Taluka, Anand' },
+      { yr:'1960 – 1963 (Tenancy Act)', img:'plates/fangani_1960_s8.jpg', cap:'Old Survey 8 (Matkawalu) — Under Entry 1127, absentee Petlad landlords are crossed out and Ambalal Dhoribhai transitions from rent-paying tenant (1960–61) to full self-owner (1962–63).', src:'Fangani Old Scanned VF-7/12 · Petlad Taluka, Anand' },
+      { yr:'17 June 1989', img:'plates/fangani_1989_460.jpg', cap:'Entry 460 — Proves brothers Ishwarbhai Dhoribhai Patel and Ambalalbhai Dhoribhai Patel holding six Fangani blocks together (17, 66, 109, 429, 452, 637).', src:'Fangani Scanned VF-6 Hak Patrak · Petlad Taluka' },
+      { yr:'31 January 1995', img:'plates/fangani_1995_854.jpg', cap:'Entry 854 — Recognizes Block 109 (Sarasari) as ancestral joint property (vadiloparjit milkat), naming late Chaturbhai Dhoribhai Patel, widow Kashiben, and all 5 children (Indiraben, Hareshbhai, Kokilaben, Kiritbhai, Jitubhai).', src:'Fangani Scanned VF-6 Hak Patrak · Khata 6 / Block 109' }
+    ];
+    let fgFanIdx = 0;
+    function renderFgFan() {
+      const p = FG_PLATES[fgFanIdx];
+      document.getElementById('fg-fan-img').src = p.img;
+      document.getElementById('fg-fan-yr').textContent = p.yr;
+      document.getElementById('fg-fan-idx').textContent = `${fgFanIdx + 1} / ${FG_PLATES.length}`;
+      document.getElementById('fg-fan-cap').textContent = p.cap;
+      document.getElementById('fg-fan-src').textContent = p.src;
+    }
+    function stepFgFan(d) { fgFanIdx = (fgFanIdx + d + FG_PLATES.length) % FG_PLATES.length; renderFgFan(); }
+    function openCurrentFgFanZoom() { const p = FG_PLATES[fgFanIdx]; openZoom(p.img, p.cap + ' — ' + p.src); }
+
+    const FG_GEN_META = [
+      { tag:'GEN I',   sub:'est. 1865–1885 · Fangani' },
+      { tag:'GEN II',  sub:'est. 1890–1910' },
+      { tag:'GEN III', sub:'Chaturbhai & Brothers' },
+      { tag:'GEN IV',  sub:'5 Children (Khata 6)' },
+      { tag:'GEN V',   sub:'Grandchildren' }
+    ];
+    let fgTreeMode = 'direct', fgTreeZoom = 1;
+    function setFgTreeMode(m) {
+      fgTreeMode = m;
+      document.getElementById('fgt-direct').classList.toggle('active', m === 'direct');
+      document.getElementById('fgt-full').classList.toggle('active', m === 'full');
+      renderFgPedigree();
+    }
+    function setFgTreeZoom(delta, reset = false) {
+      fgTreeZoom = reset ? 1 : Math.max(0.55, Math.min(1.25, +(fgTreeZoom + delta).toFixed(2)));
+      const st = document.getElementById('fg-ped-stage');
+      if (st) st.style.zoom = fgTreeZoom;
+      document.getElementById('fgtz-lbl').textContent = Math.round(fgTreeZoom * 100) + '%';
+      requestAnimationFrame(centerFgPedigree);
+    }
+    function centerFgPedigree() {
+      const wrap = document.getElementById('fg-pedigree');
+      const stage = document.getElementById('fg-ped-stage');
+      if (!wrap || !stage) return;
+      const anchor = stage.querySelector('.ftree-node[data-depth="3"] .ftree-couple.main')
+        || stage.querySelector('.ftree-node[data-depth="1"]');
+      if (anchor) {
+        const wRect = wrap.getBoundingClientRect();
+        const aRect = anchor.getBoundingClientRect();
+        wrap.scrollLeft = Math.max(0, Math.round(wrap.scrollLeft + (aRect.left + aRect.width / 2) - (wRect.left + wRect.width / 2)));
+      } else {
+        wrap.scrollLeft = Math.max(0, Math.round((wrap.scrollWidth - wrap.clientWidth) / 2));
+      }
+    }
+    function measureFgPedBands() {
+      const stage = document.getElementById('fg-ped-stage');
+      const bands = document.getElementById('fg-ped-bands');
+      if (!stage || !bands || stage.offsetParent === null) return;
+      const relTop = el => { let y = 0, c = el; while (c && c !== stage) { y += c.offsetTop; c = c.offsetParent; } return y; };
+      const rows = [];
+      for (let d = 1; d <= FG_GEN_META.length; d++) {
+        const els = [...stage.querySelectorAll(`.ftree-node[data-depth="${d}"]`)];
+        if (!els.length) continue;
+        rows.push({ minY: Math.min(...els.map(relTop)), maxY: Math.max(...els.map(e => relTop(e) + e.offsetHeight)), meta: FG_GEN_META[d - 1] });
+      }
+      bands.innerHTML = rows.map((r, i) => {
+        const top = i === 0 ? 0 : Math.max(0, rows[i - 1].maxY + 10);
+        const bottom = r.maxY + (i === rows.length - 1 ? 14 : 10);
+        return `<div class="gen-band ${i === 0 ? 'first' : ''} ${i % 2 === 1 ? 'alt' : ''}" style="top:${top}px;height:${Math.max(24, bottom - top)}px">
+          <div class="gen-band-lbl"><strong>${r.meta.tag}</strong><span>${r.meta.sub}</span></div>
+        </div>`;
+      }).join('');
+    }
+    function renderFgPedigree() {
+      const full = fgTreeMode === 'full';
+      const chKids = [
+        { ids:['fg_in'] },
+        { ids:['fg_hr'] },
+        { ids:['fg_kk'] },
+        { ids:['fg_kr'], children:[{ ids:['fg_hm'] }] },
+        { ids:['am'], children:[{ ids:['sn'] }, { ids:['pk'] }] }
+      ];
+      const dhKids = full ? [
+        { ids:['fg_am'], children:[{ ids:['fg_amk'] }] },
+        { ids:['fg_ch','fg_ks'], main:true, children:chKids },
+        { ids:['fg_is'] }
+      ] : [{ ids:['fg_ch','fg_ks'], main:true, children:chKids }];
+      const root = { ids:['fg_bg'], children:[{ ids:['fg_dh'], children:dhKids }] };
+      const draw = (n, depth = 1) => {
+        const box = n.ids.length > 1
+          ? `<div class="ftree-couple ${n.main ? 'main' : ''}">${n.ids.map(nodeBtn).join('<span class="ftree-plus">+</span>')}</div>`
+          : nodeBtn(n.ids[0]);
+        const kids = n.children && n.children.length ? `<ul>${n.children.map(c => draw(c, depth + 1)).join('')}</ul>` : '';
+        return `<li><div class="ftree-node" data-depth="${depth}">${box}</div>${kids}</li>`;
+      };
+      document.getElementById('fg-pedigree').innerHTML = `
+        <div id="fg-ped-stage" class="ftree-stage" style="zoom:${fgTreeZoom}">
+          <div id="fg-ped-bands" class="gen-bands"></div>
+          <ul class="ftree">${draw(root, 1)}</ul>
+        </div>`;
+      measureFgPedBands();
+      requestAnimationFrame(() => { measureFgPedBands(); centerFgPedigree(); });
+      setTimeout(() => { measureFgPedBands(); centerFgPedigree(); }, 220);
+    }
+
+    let activeLineage = 'davalpura';
+    function switchLineage(which, updateHash = true) {
+      activeLineage = which === 'fangani' ? 'fangani' : 'davalpura';
+      const isFg = activeLineage === 'fangani';
+      document.getElementById('pane-davalpura').hidden = isFg;
+      document.getElementById('pane-fangani').hidden = !isFg;
+      document.getElementById('nav-davalpura').hidden = isFg;
+      document.getElementById('nav-fangani').hidden = !isFg;
+      document.getElementById('tab-davalpura').classList.toggle('active', !isFg);
+      document.getElementById('tab-fangani').classList.toggle('active', isFg);
+      document.getElementById('tab-davalpura').setAttribute('aria-selected', String(!isFg));
+      document.getElementById('tab-fangani').setAttribute('aria-selected', String(isFg));
+      const brand = document.getElementById('nav-brand-txt');
+      if (brand) {
+        brand.innerHTML = isFg ? 'Patel <span>&middot;</span> Fangani' : 'Patel <span>&middot;</span> Davalpura';
+        brand.setAttribute('href', isFg ? '#fg-top' : '#top');
+      }
+      if (updateHash) {
+        const url = new URL(location.href);
+        if (isFg) url.searchParams.set('line', 'fangani'); else url.searchParams.delete('line');
+        history.replaceState(null, '', url.pathname + url.search);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (isFg) {
+        requestAnimationFrame(() => { measureFgPedBands(); centerFgPedigree(); });
+        setTimeout(() => { measureFgPedBands(); centerFgPedigree(); }, 220);
+      } else {
+        requestAnimationFrame(() => { measurePedBands(); centerPedigree(); });
+        setTimeout(() => { measurePedBands(); centerPedigree(); }, 220);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (activeLineage === 'fangani') { measureFgPedBands(); centerFgPedigree(); }
+    });
+
+    renderFgFan();
+    renderFgPedigree();
+    const initParams = new URLSearchParams(location.search);
+    if (initParams.get('line') === 'fangani' || location.hash === '#fangani' || location.hash.startsWith('#fg-')) {
+      switchLineage('fangani', false);
+    }
   </script>
 </body>
 </html>
