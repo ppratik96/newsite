@@ -1,0 +1,23 @@
+# Pratik Patel
+
+> Senior TPM at Google, creator of FamilyStyle, Pratik's Picks, and Orbital Arcade.
+
+Pratik Patel is a Senior Technical Program Manager at Google in Chicago, IL (Applied Data & AI Solutions; previously Senior InfoSec Auditor, 2021–Present). Previously Senior Technology Consultant and NYC Innovation Site Resident at Protiviti (2018–2021). M.S. in Information Systems (4.0 GPA) and B.S. in Business & Technology from Stevens Institute of Technology (Class of 2018).
+
+## Main Work
+
+- [Home](https://pratikpa.tel/): Personal site of Pratik Patel.
+- [FamilyStyle!](https://pratikpa.tel/familystyle.html): The effortless bill-splitting app for group dining. Scan receipts with OCR, assign items in seconds, and send 1-tap Venmo charge requests via text—zero install needed for your friends.
+- [FamilyStyle on the iOS App Store](https://apps.apple.com/us/app/familystyle/id6761743135?itscg=30200&itsct=apps_box_badge&mttnsubad=6761743135): Download FamilyStyle! for iOS.
+- [FamilyStyle Privacy Policy](https://pratikpa.tel/familystyle.html#privacy): Privacy policy for the FamilyStyle mobile application.
+- [Pratik's Picks](https://pratikpa.tel/picks/): Curated Chicago dining guide. 204 ranked restaurants synced with Beli ratings, verified dish photography reels, sticky Leaflet map, and random dish roulette.
+- [Orbital Arcade](https://pratikpa.tel/arcade/): An arcade suite featuring Rotatetris (4-way rotating gravity puzzle) and RoSnake (gyro-steered snake). Engineered for the Waveshare ESP32-S3 AMOLED watch and playable in your browser.
+- [Orbital Arcade on GitHub](https://github.com/ppratik96/orbital-arcade): Source code for Orbital Arcade.
+
+## Reach Me
+
+- [LinkedIn](https://www.linkedin.com/in/ppratik96/)
+- [GitHub](https://github.com/ppratik96)
+- [Beli](https://beliapp.co/app/ppratik96)
+- [Instagram](https://www.instagram.com/ppratik96/)
+- FamilyStyle email: familystyleapp@gmail.com
